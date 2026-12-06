@@ -1,0 +1,26 @@
+---
+description: Brand fidelity, motion, accessibility, and banned visual patterns
+alwaysApply: true
+---
+
+# Design
+
+Match the live Greedy Adventures site: typography, color, imagery, and layout. Before styling, record captured tokens in `ai-log/research/` with the page URL and the date they were read. Do not guess hex values, font names, or photo subjects.
+
+## Build
+
+- Premium, bespoke interface. The chat is a custom composition, not a stock chatbot skin.
+- Package cards show a verified photo, price, and inclusions.
+- Messages can include inline photos and playable video.
+- The booking card has a date picker and a separate confirm step.
+- Use skeleton placeholders while content loads. Do not use a circular spinner.
+- Mobile and desktop both get a complete layout, visible focus, keyboard access, and `prefers-reduced-motion`.
+
+## Do not use
+
+Orange, violet, gradients, sparkle icons, or a generic bot avatar.
+
+```tsx
+// Bad: sparkle icon, gradient send button, a color that was not captured from the site
+// Good: a token recorded from the live site, a text control, a skeleton while the photo loads
+```

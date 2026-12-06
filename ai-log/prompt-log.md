@@ -1,0 +1,23 @@
+# Prompt log
+
+Chronological index of original prompts. The message text lives in `prompts/`. This file is only the index.
+
+Rules:
+
+- Append rows. Do not renumber, rewrite, or delete an earlier prompt.
+- Sources are `ChatGPT` (pasted by the user) or `Cursor` (this coding agent).
+- Status is `recorded` or `pending manual import`.
+- If a date was not on the original message, write `unknown`. Do not guess one.
+- Corrections and failed attempts get new ids. They do not replace the previous file.
+
+## Earlier ChatGPT conversations
+
+Pending manual import. Any ChatGPT chats that happened before this repository existed are not in the workspace. No titles, dates, or summaries are listed for them. Paste the original transcript and add a row when you want one imported.
+
+## Entries
+
+| ID | Date | Source | File | Status |
+| --- | --- | --- | --- | --- |
+| 001 | 2026-12-06 21:13 IST | Cursor | [prompts/001-cursor-foundation.md](prompts/001-cursor-foundation.md) | recorded |
+
+The timestamp is the time on the Cursor message that contained prompt 001. It was not inferred from a ChatGPT export.

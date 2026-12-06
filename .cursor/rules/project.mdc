@@ -1,0 +1,24 @@
+---
+description: Assignment scope, phase gates, and engineering defaults for the Greedy Adventures booking assistant
+alwaysApply: true
+---
+
+# Project
+
+Intern assignment: recreate https://greedyadventures.com and add a grounded AI assistant that helps first-time skydivers choose a package and request a jump. Company facts, prices, packages, media, and availability come only from verified sources.
+
+## Phase gate
+
+Do not install dependencies, scaffold Next.js, deploy, push, or build product features until the user approves that phase. Foundation work is documents, rules, and logs.
+
+## Defaults
+
+- TypeScript. Small modules. No dependency without a reason recorded in `ai-log/decisions/`.
+- Plan before coding. Report assumptions, limitations, and blockers.
+- Keep presentation, booking rules, AI orchestration, and database access in separate modules.
+- Preserve original prompts, including failed attempts and corrections. Never invent research, test results, commits, or history.
+- Explain non-obvious choices so they can be defended in a live interview.
+
+## Not done
+
+A change is unfinished if a secret can reach the client, a booking can be stored without an explicit confirm action, or the assistant states a company fact that is not in the verified corpus.

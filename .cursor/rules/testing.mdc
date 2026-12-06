@@ -1,0 +1,20 @@
+---
+description: What to test and how to record real results without fabricating them
+alwaysApply: true
+---
+
+# Testing
+
+Add tests with the feature they protect. Prefer a few focused tests over a broad harness.
+
+## Cover
+
+- Booking rules: no write without `confirmed`, second submit with the same key does not create a second row, invalid package id is rejected.
+- Assistant grounding: a question absent from the corpus yields uncertainty plus human help, not a guessed price or package.
+- UI: package card, date picker, and confirm step are reachable by keyboard. Reduced motion removes non-essential transitions.
+
+## Evidence
+
+Run the tests and paste the command plus the real output into `ai-log/notes/`. If a test was not run, say so. Never write a passing result that was not observed.
+
+Manual UI checks, when browser tools exist, exercise the changed flow on a narrow and a wide viewport. Record what was actually clicked and what happened.
