@@ -36,9 +36,9 @@ const shortcuts = [
   ["Watch the experience", "video"],
   ["Plan my booking", "booking"],
 ];
-export function OpenChat({ children }: { children: React.ReactNode }) {
+export function OpenChat({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <button onClick={() => window.dispatchEvent(new Event("open-concierge"))}>
+    <button className={className} onClick={() => window.dispatchEvent(new Event("open-concierge"))}>
       {children}
     </button>
   );

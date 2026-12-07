@@ -6,21 +6,92 @@ export const contact = link(22).href;
 export const video =
   "https://greedyadventures.com/media/reels/thailand_tandem2.mp4";
 export const poster = capture.videos[0].poster;
-export const destinations = [
-  "Pattaya",
-  "Nepal",
-  "Mount Abu",
-  "Dubai",
-  "Indonesia",
-  "Russia",
-].map((name, i) => ({ name, image: photo(2 + i * 2), url: link(6 + i).href }));
+export type Destination = {
+  name: string;
+  image: ReturnType<typeof photo>;
+  flag: string;
+  alt: string;
+  altitude?: number;
+  price?: number;
+  currency?: string;
+  priceLabel?: string;
+  url: string;
+};
+export type Reel = {
+  title: string;
+  caption: string;
+  badge: string;
+  poster: string;
+};
+const FLAG = (code: string) =>
+  `https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/${code.toLowerCase()}.svg`;
+export const destinations: Destination[] = [
+  {
+    name: "Pattaya",
+    image: photo(2),
+    flag: FLAG("th"),
+    alt: "The carved wooden Sanctuary of Truth temple in Pattaya",
+    altitude: 13000,
+    price: 9500,
+    currency: "THB",
+    priceLabel: "From ฿9,500",
+    url: link(6).href,
+  },
+  {
+    name: "Nepal",
+    image: photo(4),
+    flag: FLAG("np"),
+    alt: "The snow-capped Machapuchare peak above Pokhara, Nepal",
+    altitude: 10000,
+    price: 400,
+    currency: "USD",
+    priceLabel: "From US$400",
+    url: link(7).href,
+  },
+  {
+    name: "Mount Abu",
+    image: photo(6),
+    flag: FLAG("in"),
+    alt: "Nakki Lake and the hills of Mount Abu",
+    altitude: 10000,
+    price: 29999,
+    currency: "INR",
+    priceLabel: "From ₹29,999",
+    url: link(8).href,
+  },
+  {
+    name: "Dubai",
+    image: photo(8),
+    flag: FLAG("ae"),
+    alt: "A tandem skydiver in freefall above Palm Jumeirah, Dubai",
+    altitude: 13000,
+    price: 2199,
+    currency: "AED",
+    priceLabel: "From AED 2,199",
+    url: link(9).href,
+  },
+  {
+    name: "Indonesia",
+    image: photo(10),
+    flag: FLAG("id"),
+    alt: "A multi-tiered Balinese temple reflected in a calm lake in Bali, Indonesia",
+    url: link(10).href,
+  },
+  {
+    name: "Russia",
+    image: photo(12),
+    flag: FLAG("ru"),
+    alt: "Saint Basil’s Cathedral in Moscow, Russia, lit up against the night sky",
+    url: link(11).href,
+  },
+];
 export const packages = [
   {
     id: "palm-media",
     name: "Palm Tandem Skydive",
     tier: "Photos & Video",
     place: "Dubai",
-    price: 2749,
+    price: 2199,
     currency: "AED",
     duration: "4 hours",
     altitude: "",
@@ -46,7 +117,7 @@ export const packages = [
     name: "Mount Abu Tandem Skydive",
     tier: "Handycam Video",
     place: "Mount Abu",
-    price: 35400,
+    price: 29999,
     currency: "INR",
     duration: "3–4 hours",
     altitude: "About 10,000 ft",
@@ -59,7 +130,7 @@ export const packages = [
     name: "Pokhara Tandem Skydive",
     tier: "Deluxe",
     place: "Nepal",
-    price: 750,
+    price: 400,
     currency: "USD",
     duration: "3 hours",
     altitude: "13,000 ft as advertised",
@@ -77,6 +148,74 @@ export const money = (p: Package) =>
     currencyDisplay: "code",
     maximumFractionDigits: 0,
   }).format(p.price);
+export const reels: Reel[] = [
+  {
+    title: "Thailand tandem",
+    caption: "Tandem freefall over Pattaya",
+    badge: "THAILAND",
+    poster: "https://greedyadventures.com/media/reels/thailand_tandem2.jpg",
+  },
+  {
+    title: "India tandem",
+    caption: "Tandem freefall over Mount Abu",
+    badge: "INDIA",
+    poster: "https://greedyadventures.com/media/reels/india_tandem2.jpg",
+  },
+  {
+    title: "Thailand student",
+    caption: "AFF student over Pattaya",
+    badge: "THAILAND",
+    poster: "https://greedyadventures.com/media/reels/thailand_student_1.jpg",
+  },
+  {
+    title: "Russia windtunnel",
+    caption: "Indoor freefall training",
+    badge: "RUSSIA",
+    poster: "https://greedyadventures.com/media/reels/russia_windtunnel.jpg",
+  },
+  {
+    title: "Thailand",
+    caption: "Skydive Pattaya",
+    badge: "THAILAND",
+    poster: "https://greedyadventures.com/media/reels/thailand3.jpg",
+  },
+  {
+    title: "India tandem",
+    caption: "Tandem freefall over India",
+    badge: "INDIA",
+    poster: "https://greedyadventures.com/media/reels/india_tandem.jpg",
+  },
+  {
+    title: "Russia tandem",
+    caption: "Tandem freefall over Russia",
+    badge: "RUSSIA",
+    poster: "https://greedyadventures.com/media/reels/russia_tandem.jpg",
+  },
+  {
+    title: "Thailand student",
+    caption: "Student skydive over Pattaya",
+    badge: "THAILAND",
+    poster: "https://greedyadventures.com/media/reels/thailand_student_2.jpg",
+  },
+  {
+    title: "Russia student",
+    caption: "Student skydive over Russia",
+    badge: "RUSSIA",
+    poster: "https://greedyadventures.com/media/reels/russia_student2.jpg",
+  },
+  {
+    title: "Thailand tandem",
+    caption: "Tandem freefall over Pattaya",
+    badge: "THAILAND",
+    poster: "https://greedyadventures.com/media/reels/thailand_tandem.jpg",
+  },
+  {
+    title: "Russia student",
+    caption: "Student skydive over Russia",
+    badge: "RUSSIA",
+    poster: "https://greedyadventures.com/media/reels/russia_student.jpg",
+  },
+];
 export const facts = {
   weather:
     "If weather prevents a jump, the published policy offers waiting for another window, moving the date or a full refund.",

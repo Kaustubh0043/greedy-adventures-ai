@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import {
   destinations,
@@ -9,7 +9,10 @@ import {
   poster,
   money,
   contact,
+  reels,
+  type Destination,
   type Package,
+  type Reel,
 } from "@/content/verified/catalog";
 export function Picture({
   image,
@@ -29,13 +32,21 @@ export function Picture({
     />
   );
 }
-export function Destination({ item }: { item: (typeof destinations)[number] }) {
+export function Destination({ item }: { item: Destination }) {
   return (
-    <a className="tile" href={item.url}>
-      <Picture image={item.image} />
-      <h3>
-        {item.name} <ArrowUpRight />
-      </h3>
+    <a className="place-card" href={item.url} aria-label={item.name}>
+      <Picture image={item.image} alt={item.alt} />
+      {item.flag && (
+        <img className="flag" src={item.flag} alt="" aria-hidden />
+      )}
+      <div className="content">
+        <h3 className="name">{item.name}</h3>
+        <div className="meta">
+          {item.altitude && item.altitude + " ft  "}
+          {item.price && item.priceLabel}
+        </div>
+      </div>
+      <button className="overlay-btn" aria-hidden />
     </a>
   );
 }
@@ -47,20 +58,58 @@ export function Jump({
   choose?: (p: Package) => void;
 }) {
   return (
-    <article className="jump">
-      <Picture image={p.image} alt={p.image.alt || p.name} />
-      <small>
-        {p.place} · {p.duration}
-      </small>
-      <h3>{p.name}</h3>
-      <p>{[p.tier, p.altitude].filter(Boolean).join(" · ")}</p>
-      <p>{p.includes}</p>
-      <strong>{money(p)} / person</strong>
-      <div>
+    <article className="jump-card">
+      <div style={{ position: "relative" }}>
+        <Picture image={p.image} alt={p.image.alt || p.name} />
+        <span className="badge">{p.duration}</span>
+      </div>
+      <div className="body">
+        <div className="place">{p.place}</div>
+        <h3>{p.name}</h3>
+        {p.tier && <p>{p.tier}</p>}
+        <p>{p.includes}</p>
+        <div className="price">{money(p)} / person</div>
+      </div>
+      <div className="cta">
         {choose ? (
           <button onClick={() => choose(p)}>Plan this jump ↗</button>
         ) : (
           <a href={p.source}>Explore package ↗</a>
+        )}
+      </div>
+    </article>
+  );
+}
+type CourseItem = {
+  id: string;
+  name: string;
+  days: string;
+  detail: string;
+  price: string;
+  image: ReturnType<typeof photo>;
+  source: string;
+};
+export function Course({
+  c,
+  choose,
+}: {
+  c: CourseItem;
+  choose?: (c: CourseItem) => void;
+}) {
+  return (
+    <article className="course-card">
+      <Picture image={c.image} alt={c.name} />
+      <div className="body">
+        <div className="days">{c.days}</div>
+        <h3>{c.name}</h3>
+        <p>{c.detail}</p>
+        <div className="price">{c.price} / person</div>
+      </div>
+      <div className="cta">
+        {choose ? (
+          <button onClick={() => choose(c)}>Plan this course ↗</button>
+        ) : (
+          <a href={c.source}>Explore course ↗</a>
         )}
       </div>
     </article>
@@ -103,23 +152,53 @@ export function Gallery() {
   );
 }
 export function Film() {
+  const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState(false);
-  return failed ? (
-    <a className="human" href={video}>
-      Open the official tandem film ↗
-    </a>
-  ) : (
-    <video
-      onError={() => setFailed(true)}
-      controls
-      playsInline
-      preload="none"
-      poster={poster}
-      src={video}
-      aria-label="Thailand tandem skydive"
-    >
-      <a href={video}>Open the official film</a>
-    </video>
+  const reel = reels[index];
+  const next = () => setIndex((i) => (i + 1) % reels.length);
+  const prev = () => setIndex((i) => (i - 1 + reels.length) % reels.length);
+  if (failed) {
+    return (
+      <a className="human" href={video}>
+        Open the official tandem film ↗
+      </a>
+    );
+  }
+  return (
+    <section className="memories-wrap">
+      <div className="reel">
+        <video
+          onError={() => setFailed(true)}
+          controls
+          playsInline
+          preload="none"
+          poster={reel.poster}
+          src={video}
+          aria-label={reel.caption}
+        >
+          <a href={video}>Open the official film</a>
+        </video>
+        {reel.badge && <span className="badge">{reel.badge}</span>}
+        <div className="caption">
+          <h3>{reel.title}</h3>
+          <p>{reel.caption}</p>
+        </div>
+      </div>
+      <div className="reel-nav">
+        <button onClick={prev} aria-label="Previous">‹</button>
+        <div className="dots">
+          {reels.map((_, i) => (
+            <button
+              key={i}
+              className={i === index ? "dot active" : "dot"}
+              onClick={() => setIndex(i)}
+              aria-label={`Reel ${i + 1}`}
+            />
+          ))}
+        </div>
+        <button onClick={next} aria-label="Next">›</button>
+      </div>
+    </section>
   );
 }
 export function Human() {
