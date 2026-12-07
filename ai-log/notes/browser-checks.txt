@@ -1,0 +1,2 @@
+1440px: homepage, overflow, contact, comparison, keyboard selection, review gate, storage failure, video element, minimize, chat retry, Escape passed.
+390px: homepage, overflow, contact, comparison, keyboard selection, review gate, storage failure, video element, minimize, chat retry, Escape passed.
