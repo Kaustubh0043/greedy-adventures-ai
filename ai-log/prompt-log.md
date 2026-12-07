@@ -19,5 +19,6 @@ Pending manual import. Any ChatGPT chats that happened before this repository ex
 | ID | Date | Source | File | Status |
 | --- | --- | --- | --- | --- |
 | 001 | 2026-12-06 21:13 IST | Cursor | [prompts/001-cursor-foundation.md](prompts/001-cursor-foundation.md) | recorded |
+| 002 | 2026-12-07 12:45 IST | Cursor | [prompts/002-research-and-design.md](prompts/002-research-and-design.md) | recorded |
 
-The timestamp is the time on the Cursor message that contained prompt 001. It was not inferred from a ChatGPT export.
+Timestamps are the times on the Cursor messages that contained those prompts. They were not inferred from a ChatGPT export. Earlier ChatGPT conversations remain pending manual import.

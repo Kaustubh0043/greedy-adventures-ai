@@ -1,0 +1,1003 @@
+{
+  "body": {
+    "bg": "#ffffff",
+    "border": "0px solid lab(90.952 0 -0.0000119209)",
+    "cls": "",
+    "color": "#111111",
+    "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+    "h": 4969,
+    "leading": "22.4px",
+    "pad": "0px",
+    "radius": "0px",
+    "shadow": "none",
+    "size": "16px",
+    "tag": "BODY",
+    "text": "Skip to content Sign in FIND YOUR KIND OF ADVENTURE Skydive around the world Destinations ",
+    "tracking": "normal",
+    "transform": "none",
+    "w": 715,
+    "weight": "400"
+  },
+  "buttons": [
+    {
+      "bg": "#000000 a=0",
+      "border": "0px solid lab(90.952 0 -0.0000119209)",
+      "cls": "",
+      "color": "#ffffff",
+      "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+      "h": 0,
+      "leading": "19.6px",
+      "pad": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "size": "14px",
+      "tag": "A",
+      "text": "Destinations",
+      "tracking": "0.14px",
+      "transform": "none",
+      "w": 0,
+      "weight": "400"
+    },
+    {
+      "bg": "#000000 a=0",
+      "border": "0px solid lab(90.952 0 -0.0000119209)",
+      "cls": "",
+      "color": "#ffffff",
+      "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+      "h": 0,
+      "leading": "19.6px",
+      "pad": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "size": "14px",
+      "tag": "A",
+      "text": "Learn",
+      "tracking": "0.14px",
+      "transform": "none",
+      "w": 0,
+      "weight": "400"
+    },
+    {
+      "bg": "#000000 a=0",
+      "border": "0px none rgb(17, 17, 17)",
+      "cls": "",
+      "color": "#111111",
+      "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+      "h": 0,
+      "leading": "normal",
+      "pad": "0px 10px",
+      "radius": "10px",
+      "shadow": "none",
+      "size": "14.5px",
+      "tag": "A",
+      "text": "Destinations",
+      "tracking": "normal",
+      "transform": "none",
+      "w": 0,
+      "weight": "500"
+    },
+    {
+      "bg": "#000000 a=0",
+      "border": "0px none rgb(17, 17, 17)",
+      "cls": "",
+      "color": "#111111",
+      "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+      "h": 0,
+      "leading": "normal",
+      "pad": "0px 10px",
+      "radius": "10px",
+      "shadow": "none",
+      "size": "14.5px",
+      "tag": "A",
+      "text": "Learn",
+      "tracking": "normal",
+      "transform": "none",
+      "w": 0,
+      "weight": "500"
+    },
+    {
+      "bg": "#000000 a=0",
+      "border": "0px none rgb(17, 17, 17)",
+      "cls": "",
+      "color": "#111111",
+      "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+      "h": 0,
+      "leading": "normal",
+      "pad": "0px 10px",
+      "radius": "10px",
+      "shadow": "none",
+      "size": "14.5px",
+      "tag": "BUTTON",
+      "text": "Contact us",
+      "tracking": "normal",
+      "transform": "none",
+      "w": 0,
+      "weight": "500"
+    },
+    {
+      "bg": "#ffffff",
+      "border": "0px none rgb(17, 17, 17)",
+      "cls": "btn btn-white btn-nav",
+      "color": "#111111",
+      "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+      "h": 38,
+      "leading": "19.6px",
+      "pad": "0px 18px",
+      "radius": "999px",
+      "shadow": "none",
+      "size": "14px",
+      "tag": "A",
+      "text": "Sign in",
+      "tracking": "-0.07px",
+      "transform": "none",
+      "w": 103,
+      "weight": "500"
+    },
+    {
+      "bg": "#ffffff",
+      "border": "0px none rgb(17, 17, 17)",
+      "cls": "btn btn-white",
+      "color": "#111111",
+      "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+      "h": 50,
+      "leading": "21px",
+      "pad": "0px 28px",
+      "radius": "999px",
+      "shadow": "none",
+      "size": "15px",
+      "tag": "A",
+      "text": "Destinations",
+      "tracking": "-0.075px",
+      "transform": "none",
+      "w": 144,
+      "weight": "500"
+    },
+    {
+      "bg": "#111111",
+      "border": "0px none rgb(255, 255, 255)",
+      "cls": "btn btn-dark",
+      "color": "#ffffff",
+      "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+      "h": 50,
+      "leading": "21px",
+      "pad": "0px 28px",
+      "radius": "999px",
+      "shadow": "none",
+      "size": "15px",
+      "tag": "A",
+      "text": "Learn",
+      "tracking": "-0.075px",
+      "transform": "none",
+      "w": 97,
+      "weight": "500"
+    },
+    {
+      "bg": "#111111",
+      "border": "0px none rgb(255, 255, 255)",
+      "cls": "btn btn-dark btn-wa",
+      "color": "#ffffff",
+      "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+      "h": 46,
+      "leading": "21px",
+      "pad": "0px 24px",
+      "radius": "999px",
+      "shadow": "none",
+      "size": "15px",
+      "tag": "BUTTON",
+      "text": "Ask us anything",
+      "tracking": "-0.075px",
+      "transform": "none",
+      "w": 185,
+      "weight": "500"
+    },
+    {
+      "bg": "#000000 a=0",
+      "border": "0px solid lab(90.952 0 -0.0000119209)",
+      "cls": "",
+      "color": "#ffffff a=0.6",
+      "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+      "h": 33,
+      "leading": "33px",
+      "pad": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "size": "15px",
+      "tag": "A",
+      "text": "Contact us",
+      "tracking": "normal",
+      "transform": "none",
+      "w": 322,
+      "weight": "400"
+    },
+    {
+      "bg": "#111111",
+      "border": "0.8px solid rgba(255, 255, 255, 0.16)",
+      "cls": "fab",
+      "color": "#ffffff",
+      "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+      "h": 40,
+      "leading": "13.5px",
+      "pad": "0px 15px 0px 12px",
+      "radius": "999px",
+      "shadow": "rgba(0, 0, 0, 0.5) 0px 10px 24px -10px",
+      "size": "13.5px",
+      "tag": "BUTTON",
+      "text": "Contact us",
+      "tracking": "-0.0675px",
+      "transform": "none",
+      "w": 123,
+      "weight": "600"
+    }
+  ],
+  "dpr": 1.25,
+  "fontCount": 40,
+  "fonts": [
+    {
+      "family": "Inter",
+      "src": "url(\"../media/46a9e2f250689b4a-s.03ez25a9g3i0n.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/76b70a1dbe058eb5-s.3i9rha7jpxn0q.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/2fb76073e23fd9e4-s.2o7ko1d-5m1xu.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/6131cbbf5549afa2-s.1ee5w62fj497l.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/45462fd7b7c12654-s.1way2z9fj6cig.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/ba63f6a0e436df8e-s.0szrwpqb9mkwe.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/07c7676b89ed2778-s.p.45535valc9rzk.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "400"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/46a9e2f250689b4a-s.03ez25a9g3i0n.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "500"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/76b70a1dbe058eb5-s.3i9rha7jpxn0q.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "500"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/2fb76073e23fd9e4-s.2o7ko1d-5m1xu.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "500"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/6131cbbf5549afa2-s.1ee5w62fj497l.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "500"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/45462fd7b7c12654-s.1way2z9fj6cig.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "500"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/ba63f6a0e436df8e-s.0szrwpqb9mkwe.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "500"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/07c7676b89ed2778-s.p.45535valc9rzk.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "500"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/46a9e2f250689b4a-s.03ez25a9g3i0n.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "600"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/76b70a1dbe058eb5-s.3i9rha7jpxn0q.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "600"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/2fb76073e23fd9e4-s.2o7ko1d-5m1xu.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "600"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/6131cbbf5549afa2-s.1ee5w62fj497l.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "600"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/45462fd7b7c12654-s.1way2z9fj6cig.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "600"
+    },
+    {
+      "family": "Inter",
+      "src": "url(\"../media/ba63f6a0e436df8e-s.0szrwpqb9mkwe.woff2\") format(\"woff2\")",
+      "style": "normal",
+      "weight": "600"
+    }
+  ],
+  "h1": {
+    "bg": "#000000 a=0",
+    "border": "0px solid lab(90.952 0 -0.0000119209)",
+    "cls": "",
+    "color": "#ffffff",
+    "font": "\"League Gothic\", \"League Gothic Fallback\", Oswald, \"Arial Narrow\", sans-serif",
+    "h": 44,
+    "leading": "44px",
+    "pad": "0px",
+    "radius": "0px",
+    "shadow": "none",
+    "size": "44px",
+    "tag": "H1",
+    "text": "FIND YOUR KIND OF ADVENTURE",
+    "tracking": "1.32px",
+    "transform": "uppercase",
+    "w": 411,
+    "weight": "400"
+  },
+  "h2s": [
+    {
+      "bg": "#000000 a=0",
+      "border": "0px solid lab(90.952 0 -0.0000119209)",
+      "cls": "",
+      "color": "#111111",
+      "font": "\"League Gothic\", \"League Gothic Fallback\", Oswald, \"Arial Narrow\", sans-serif",
+      "h": 46,
+      "leading": "46px",
+      "pad": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "size": "46px",
+      "tag": "H2",
+      "text": "WHERE TO NEXT?",
+      "tracking": "0.69px",
+      "transform": "uppercase",
+      "w": 225,
+      "weight": "400"
+    },
+    {
+      "bg": "#000000 a=0",
+      "border": "0px solid lab(90.952 0 -0.0000119209)",
+      "cls": "h2",
+      "color": "#111111",
+      "font": "\"League Gothic\", \"League Gothic Fallback\", Oswald, \"Arial Narrow\", sans-serif",
+      "h": 46,
+      "leading": "46px",
+      "pad": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "size": "46px",
+      "tag": "H2",
+      "text": "WHY GREEDY ADVENTURES",
+      "tracking": "0.69px",
+      "transform": "uppercase",
+      "w": 667,
+      "weight": "400"
+    },
+    {
+      "bg": "#000000 a=0",
+      "border": "0px solid lab(90.952 0 -0.0000119209)",
+      "cls": "h2",
+      "color": "#111111",
+      "font": "\"League Gothic\", \"League Gothic Fallback\", Oswald, \"Arial Narrow\", sans-serif",
+      "h": 46,
+      "leading": "46px",
+      "pad": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "size": "46px",
+      "tag": "H2",
+      "text": "PICK YOUR FIRST JUMP",
+      "tracking": "0.69px",
+      "transform": "uppercase",
+      "w": 295,
+      "weight": "400"
+    },
+    {
+      "bg": "#000000 a=0",
+      "border": "0px solid lab(90.952 0 -0.0000119209)",
+      "cls": "h2",
+      "color": "#111111",
+      "font": "\"League Gothic\", \"League Gothic Fallback\", Oswald, \"Arial Narrow\", sans-serif",
+      "h": 46,
+      "leading": "46px",
+      "pad": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "size": "46px",
+      "tag": "H2",
+      "text": "READY TO JUMP ON YOUR OWN?",
+      "tracking": "0.69px",
+      "transform": "uppercase",
+      "w": 408,
+      "weight": "400"
+    },
+    {
+      "bg": "#000000 a=0",
+      "border": "0px solid lab(90.952 0 -0.0000119209)",
+      "cls": "h2",
+      "color": "#111111",
+      "font": "\"League Gothic\", \"League Gothic Fallback\", Oswald, \"Arial Narrow\", sans-serif",
+      "h": 46,
+      "leading": "46px",
+      "pad": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "size": "46px",
+      "tag": "H2",
+      "text": "FROM THE PLANE DOOR",
+      "tracking": "0.69px",
+      "transform": "uppercase",
+      "w": 299,
+      "weight": "400"
+    },
+    {
+      "bg": "#000000 a=0",
+      "border": "0px solid lab(90.952 0 -0.0000119209)",
+      "cls": "h2",
+      "color": "#111111",
+      "font": "\"League Gothic\", \"League Gothic Fallback\", Oswald, \"Arial Narrow\", sans-serif",
+      "h": 46,
+      "leading": "46px",
+      "pad": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "size": "46px",
+      "tag": "H2",
+      "text": "READ BEFORE YOU JUMP",
+      "tracking": "0.69px",
+      "transform": "uppercase",
+      "w": 310,
+      "weight": "400"
+    },
+    {
+      "bg": "#000000 a=0",
+      "border": "0px solid lab(90.952 0 -0.0000119209)",
+      "cls": "",
+      "color": "#111111",
+      "font": "\"League Gothic\", \"League Gothic Fallback\", Oswald, \"Arial Narrow\", sans-serif",
+      "h": 192,
+      "leading": "64px",
+      "pad": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "size": "64px",
+      "tag": "H2",
+      "text": "NERVOUS? GOOD. ASK AWAY.",
+      "tracking": "0.96px",
+      "transform": "uppercase",
+      "w": 667,
+      "weight": "400"
+    },
+    {
+      "bg": "#000000 a=0",
+      "border": "0px solid lab(90.952 0 -0.0000119209)",
+      "cls": "",
+      "color": "#111111",
+      "font": "\"League Gothic\", \"League Gothic Fallback\", Oswald, \"Arial Narrow\", sans-serif",
+      "h": 0,
+      "leading": "44px",
+      "pad": "0px 48px 0px 0px",
+      "radius": "0px",
+      "shadow": "none",
+      "size": "44px",
+      "tag": "H2",
+      "text": "Request a call back",
+      "tracking": "0.66px",
+      "transform": "uppercase",
+      "w": 0,
+      "weight": "400"
+    }
+  ],
+  "header": {
+    "bg": "#000000 a=0",
+    "border": "0px solid lab(90.952 0 -0.0000119209)",
+    "cls": "nav",
+    "color": "#ffffff",
+    "font": "Inter, \"Inter Fallback\", system-ui, sans-serif",
+    "h": 80,
+    "leading": "22.4px",
+    "pad": "0px 24px",
+    "radius": "0px",
+    "shadow": "none",
+    "size": "16px",
+    "tag": "HEADER",
+    "text": "Sign in",
+    "tracking": "normal",
+    "transform": "none",
+    "w": 715,
+    "weight": "400"
+  },
+  "imgCount": 40,
+  "imgs": [
+    {
+      "alt": "A camera flyer and a tandem pair in freefall high above the horizon",
+      "h": 486,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1659901992446-832c80b26354%3Fauto%3Dformat%26fit%3Dcrop%26w%3D2800%26q%3D80&w=1080&q=75",
+      "w": 730
+    },
+    {
+      "alt": "Greedy Adventures",
+      "h": 59,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fv2studio.greedyadventures.com%2Fbrand%2Fgreedy-adventures.png&w=256&q=75",
+      "w": 128
+    },
+    {
+      "alt": "The carved wooden Sanctuary of Truth temple in Pattaya",
+      "h": 121,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1644902617098-45abe72a7445&w=256&q=75",
+      "w": 182
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/th.svg",
+      "w": 150
+    },
+    {
+      "alt": "The snow-capped Machapuchare peak above Pokhara, Nepal",
+      "h": 102,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1582466520428-6241f6cae6a9&w=256&q=75",
+      "w": 182
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/np.svg",
+      "w": 150
+    },
+    {
+      "alt": "Nakki Lake and the hills of Mount Abu",
+      "h": 136,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1630825828191-6f14ad0b84b8&w=256&q=75",
+      "w": 182
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/in.svg",
+      "w": 150
+    },
+    {
+      "alt": "A tandem skydiver in freefall above Palm Jumeirah, Dubai",
+      "h": 121,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1640968272493-8bc83db2cf41&w=256&q=75",
+      "w": 182
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/ae.svg",
+      "w": 150
+    },
+    {
+      "alt": "A multi-tiered Balinese temple reflected in a calm lake in Bali, Indonesia",
+      "h": 241,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1537996194471-e657df975ab4&w=256&q=75",
+      "w": 182
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/id.svg",
+      "w": 150
+    },
+    {
+      "alt": "Saint Basil’s Cathedral in Moscow, Russia, lit up against the night sky",
+      "h": 273,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1520106212299-d99c443e4568&w=256&q=75",
+      "w": 182
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/ru.svg",
+      "w": 150
+    },
+    {
+      "alt": "Arms out in freefall with Palm Jumeirah below",
+      "h": 254,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fv2studio.greedyadventures.com%2Fapi%2Fpublic%2Fmedia%2Fc3792264-83ad-49ca-9124-ff64156dbbc6&w=640&q=75",
+      "w": 452
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/ae.svg",
+      "w": 200
+    },
+    {
+      "alt": "",
+      "h": 452,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fv2studio.greedyadventures.com%2Fapi%2Fpublic%2Fmedia%2F712ce8e8-5a4a-49db-9dbb-bdcfa8193b9c&w=640&q=75",
+      "w": 452
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/th.svg",
+      "w": 200
+    },
+    {
+      "alt": "Tandem freefall above Mount Abu",
+      "h": 339,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fv2studio.greedyadventures.com%2Fapi%2Fpublic%2Fmedia%2Ff6240ed8-204e-4df2-989d-34694b2378e6&w=640&q=75",
+      "w": 452
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/in.svg",
+      "w": 200
+    },
+    {
+      "alt": "Tandem pair in freefall with snow-covered mountains behind them",
+      "h": 396,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fv2studio.greedyadventures.com%2Fapi%2Fpublic%2Fmedia%2F82db9a6f-c4ee-4dd8-b228-fb02614a97a7&w=640&q=75",
+      "w": 452
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/np.svg",
+      "w": 200
+    },
+    {
+      "alt": "A solo student skydiver in freefall above the Pattaya coastline",
+      "h": 452,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fv2studio.greedyadventures.com%2Fapi%2Fpublic%2Fmedia%2Ff69dea6e-c0f4-4201-b63f-7c5e9cd6809d&w=640&q=75",
+      "w": 452
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/th.svg",
+      "w": 200
+    },
+    {
+      "alt": "A student skydiver in freefall with two instructors above the Pattaya coastline",
+      "h": 339,
+      "src": "https://greedyadventures.com/_next/image?url=https%3A%2F%2Fv2studio.greedyadventures.com%2Fapi%2Fpublic%2Fmedia%2Fd28150b3-a99f-48ba-986d-5d1def03691e&w=640&q=75",
+      "w": 452
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/th.svg",
+      "w": 200
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/th.svg",
+      "w": 150
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/in.svg",
+      "w": 150
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/th.svg",
+      "w": 150
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/ru.svg",
+      "w": 150
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/th.svg",
+      "w": 150
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/in.svg",
+      "w": 150
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/ru.svg",
+      "w": 150
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/th.svg",
+      "w": 150
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/ru.svg",
+      "w": 150
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/th.svg",
+      "w": 150
+    },
+    {
+      "alt": "",
+      "h": 150,
+      "src": "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/ru.svg",
+      "w": 150
+    },
+    {
+      "alt": "A smiling tandem pair in freefall, arms out, with Palm Jumeirah far below",
+      "h": 164,
+      "src": "https://greedyadventures.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fcover.16vlvnbo7w_8x.webp&w=384&q=75",
+      "w": 292
+    },
+    {
+      "alt": "An AFF student in a green rig held by two instructors in freefall, high above fields under a blue sky",
+      "h": 164,
+      "src": "https://greedyadventures.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fcover.0f538zve0k5oz.webp&w=384&q=75",
+      "w": 292
+    },
+    {
+      "alt": "A tandem pair in freefall with the snow-capped Annapurna range behind",
+      "h": 164,
+      "src": "https://greedyadventures.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fcover.0ivocri9fbr-p.webp&w=384&q=75",
+      "w": 292
+    }
+  ],
+  "linkCount": 28,
+  "links": [
+    {
+      "href": "https://greedyadventures.com/#main",
+      "text": "Skip to content"
+    },
+    {
+      "href": "https://greedyadventures.com/",
+      "text": ""
+    },
+    {
+      "href": "https://greedyadventures.com/#destinations",
+      "text": "Destinations"
+    },
+    {
+      "href": "https://greedyadventures.com/#learn",
+      "text": "Learn"
+    },
+    {
+      "href": "https://greedyadventures.com/blog",
+      "text": "Blog"
+    },
+    {
+      "href": "https://greedyadventures.com/sign-in",
+      "text": "Sign in"
+    },
+    {
+      "href": "https://greedyadventures.com/destinations/pattaya",
+      "text": "PATTAYA ALTITUDE 13,000 ft FROM ฿9,500"
+    },
+    {
+      "href": "https://greedyadventures.com/destinations/nepal",
+      "text": "NEPAL ALTITUDE 10,000 ft FROM US$400"
+    },
+    {
+      "href": "https://greedyadventures.com/destinations/mount-abu",
+      "text": "MOUNT ABU ALTITUDE 10,000 ft FROM ₹29,999"
+    },
+    {
+      "href": "https://greedyadventures.com/destinations/dubai",
+      "text": "DUBAI ALTITUDE 13,000 ft FROM AED 2,199"
+    },
+    {
+      "href": "https://greedyadventures.com/destinations/indonesia",
+      "text": "INDONESIA"
+    },
+    {
+      "href": "https://greedyadventures.com/destinations/russia",
+      "text": "RUSSIA"
+    },
+    {
+      "href": "https://greedyadventures.com/destinations/dubai/palm-tandem-skydive-dubai",
+      "text": "4 hours Palm Tandem Skydive Palm Dropzone, Dubai Photos and edited video From AE"
+    },
+    {
+      "href": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya",
+      "text": "4-5 hours Sea View Tandem Skydive – Pattaya 13,000 ft 60s freefall From ฿9,500 P"
+    },
+    {
+      "href": "https://greedyadventures.com/destinations/mount-abu/mount-abu-tandem-skydiving",
+      "text": "3–4 hours Tandem Skydive — Mount Abu, Rajasthan Mount Abu / Abu Road About 10,00"
+    },
+    {
+      "href": "https://greedyadventures.com/destinations/nepal/tandem-skydive-pokhara-nepal",
+      "text": "3 hours Tandem Skydive — Pokhara, Nepal Annapurna and Phewa Lake 13,000 ft, as a"
+    },
+    {
+      "href": "https://greedyadventures.com/destinations/pattaya/a-license-course-pattaya",
+      "text": "16 days A License Course 25 Jumps USPA A License From ฿155,800 Pattaya"
+    },
+    {
+      "href": "https://greedyadventures.com/destinations/pattaya/aff-course-pattaya",
+      "text": "8 days AFF Course 7 Jumps Equipment Included From ฿85,800 Pattaya"
+    },
+    {
+      "href": "https://greedyadventures.com/blog/skydiving-in-dubai-palm-dropzone",
+      "text": "Skydiving in Dubai: Ultimate Guide to Palm Dropzone"
+    },
+    {
+      "href": "https://greedyadventures.com/blog/what-is-aff-course",
+      "text": "What is an AFF Course? Your Complete Guide to Learning Solo Skydiving"
+    },
+    {
+      "href": "https://greedyadventures.com/blog/skydiving-nepal-pokhara",
+      "text": "Skydiving in Nepal: Complete Guide to Pokhara"
+    },
+    {
+      "href": "https://greedyadventures.com/#memories",
+      "text": "Memories"
+    },
+    {
+      "href": "https://greedyadventures.com/#contact",
+      "text": "Contact us"
+    },
+    {
+      "href": "https://greedyadventures.com/cancellations",
+      "text": "Cancellations"
+    },
+    {
+      "href": "https://greedyadventures.com/bookings",
+      "text": "My bookings"
+    },
+    {
+      "href": "https://greedyadventures.com/account",
+      "text": "My account"
+    },
+    {
+      "href": "https://greedyadventures.com/privacy",
+      "text": "Privacy"
+    },
+    {
+      "href": "https://greedyadventures.com/terms",
+      "text": "Terms"
+    }
+  ],
+  "scrollH": 4981,
+  "title": "Greedy Adventures — Find your kind of adventure",
+  "url": "https://greedyadventures.com/",
+  "varCount": 32,
+  "vars": {
+    "--accent": "#f5f5f5",
+    "--accent-foreground": "#171717",
+    "--background": "#fff",
+    "--border": "#e5e5e5",
+    "--card": "#fff",
+    "--card-foreground": "#0a0a0a",
+    "--chart-1": "#90c5ff",
+    "--chart-2": "#3080ff",
+    "--chart-3": "#155dfc",
+    "--chart-4": "#1447e6",
+    "--chart-5": "#193cb8",
+    "--destructive": "#df2225",
+    "--foreground": "#0a0a0a",
+    "--input": "#e5e5e5",
+    "--muted": "#f5f5f5",
+    "--muted-foreground": "#737373",
+    "--popover": "#fff",
+    "--popover-foreground": "#0a0a0a",
+    "--primary": "#171717",
+    "--primary-foreground": "#fafafa",
+    "--radius": ".625rem",
+    "--ring": "#a1a1a1",
+    "--secondary": "#f5f5f5",
+    "--secondary-foreground": "#171717",
+    "--sidebar": "#fafafa",
+    "--sidebar-accent": "#f5f5f5",
+    "--sidebar-accent-foreground": "#171717",
+    "--sidebar-border": "#e5e5e5",
+    "--sidebar-foreground": "#0a0a0a",
+    "--sidebar-primary": "#171717",
+    "--sidebar-primary-foreground": "#fafafa",
+    "--sidebar-ring": "#a1a1a1"
+  },
+  "vh": 424,
+  "videos": [
+    {
+      "poster": "https://greedyadventures.com/media/reels/thailand_tandem2.jpg",
+      "src": "",
+      "tag": "VIDEO"
+    },
+    {
+      "poster": "https://greedyadventures.com/media/reels/india_tandem2.jpg",
+      "src": "",
+      "tag": "VIDEO"
+    },
+    {
+      "poster": "https://greedyadventures.com/media/reels/thailand_student_1.jpg",
+      "src": "",
+      "tag": "VIDEO"
+    },
+    {
+      "poster": "https://greedyadventures.com/media/reels/russia_windtunnel.jpg",
+      "src": "",
+      "tag": "VIDEO"
+    },
+    {
+      "poster": "https://greedyadventures.com/media/reels/thailand3.jpg",
+      "src": "",
+      "tag": "VIDEO"
+    },
+    {
+      "poster": "https://greedyadventures.com/media/reels/india_tandem.jpg",
+      "src": "",
+      "tag": "VIDEO"
+    },
+    {
+      "poster": "https://greedyadventures.com/media/reels/russia_tandem.jpg",
+      "src": "",
+      "tag": "VIDEO"
+    },
+    {
+      "poster": "https://greedyadventures.com/media/reels/thailand_student_2.jpg",
+      "src": "",
+      "tag": "VIDEO"
+    },
+    {
+      "poster": "https://greedyadventures.com/media/reels/russia_student2.jpg",
+      "src": "",
+      "tag": "VIDEO"
+    },
+    {
+      "poster": "https://greedyadventures.com/media/reels/thailand_tandem.jpg",
+      "src": "",
+      "tag": "VIDEO"
+    },
+    {
+      "poster": "https://greedyadventures.com/media/reels/russia_student.jpg",
+      "src": "",
+      "tag": "VIDEO"
+    }
+  ],
+  "vw": 730
+}
