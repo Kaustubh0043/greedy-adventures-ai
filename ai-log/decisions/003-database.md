@@ -1,0 +1,1 @@
+Accepted 2026-12-07. Use the requested Supabase PostgreSQL with its REST interface and a database uniqueness constraint. Local files cannot coordinate concurrent serverless requests. Revisit if the deployment changes. No project credentials verified. [Research](../research/implementation.md).

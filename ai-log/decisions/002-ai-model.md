@@ -1,0 +1,1 @@
+Accepted 2026-12-07. Use configurable Gemini Flash-Lite for server-side tool selection; keep company facts in application code. Revisit when Google retires the model or account quotas change. Live account access remains unverified. [Research](../research/implementation.md).

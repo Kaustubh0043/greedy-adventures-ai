@@ -22,3 +22,5 @@ Pending manual import. Any ChatGPT chats that happened before this repository ex
 | 002 | 2026-12-07 12:45 IST | Cursor | [prompts/002-research-and-design.md](prompts/002-research-and-design.md) | recorded |
 
 Timestamps are the times on the Cursor messages that contained those prompts. They were not inferred from a ChatGPT export. Earlier ChatGPT conversations remain pending manual import.
+
+| 003 | 2026-12-07 21:37 IST (recorded) | OpenAI Codex | [prompts/003-implementation.md](prompts/003-implementation.md) | recorded |
