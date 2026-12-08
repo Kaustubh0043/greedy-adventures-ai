@@ -1,20 +1,21 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
+
+const base = process.env.TEST_URL || "http://127.0.0.1:3031";
 const browser = await chromium.launch({
   executablePath:
     process.env.CHROME_PATH ||
     "C:/Program Files/Google/Chrome/Application/chrome.exe",
   headless: true,
 });
+
 try {
   for (const width of [1440, 390]) {
     const page = await browser.newPage({
       viewport: { width, height: 860 },
       reducedMotion: "reduce",
     });
-    await page.goto(process.env.TEST_URL || "http://127.0.0.1:3031", {
-      waitUntil: "domcontentloaded",
-    });
+    await page.goto(base, { waitUntil: "domcontentloaded" });
     assert.match(await page.locator("h1").innerText(), /adventure/i);
     await page.locator(".hero img").evaluate((img) => img.decode());
     assert.ok(
@@ -22,10 +23,14 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
-    await page
-      .getByRole("button", { name: "Contact us ↗", exact: true })
-      .click();
-    const panel = page.getByRole("dialog");
+    assert.equal(await page.locator(".place").count(), 6);
+    assert.equal(await page.locator(".course").count(), 6);
+    assert.ok((await page.locator(".reel-card").count()) >= 8);
+
+    // Concierge: comparison, booking review gate, storage failure, chat
+    // fallback, video, minimize, retry and Escape.
+    await page.locator(".launcher").click();
+    const panel = page.getByRole("dialog", { name: /jump concierge/i });
     await panel.getByRole("button", { name: "Compare packages" }).click();
     assert.equal(await panel.locator("tr").count(), 4);
     let writes = 0;
@@ -77,7 +82,9 @@ try {
     await panel.getByLabel("Your question").fill("Can I jump on the moon?");
     await panel.getByLabel("Send question").click();
     await panel.getByText(/I don’t have a verified answer/).waitFor();
-    await panel.getByRole("link", { name: /Request a callback/ }).waitFor();
+    await panel
+      .getByRole("button", { name: /Ask a person to call you back/ })
+      .waitFor();
     assert.equal(writes, 1);
     await panel.getByTitle("New conversation").click();
     await panel.getByRole("button", { name: "Watch the experience" }).click();
@@ -103,12 +110,121 @@ try {
     await panel.getByRole("alert").waitFor();
     await page.keyboard.press("Escape");
     assert.equal(await panel.count(), 0);
+
+    // Callback modal: focus, demo disclosure, validation, failure, Escape.
+    await page.locator(".fab").click();
+    const contact = page.getByRole("dialog", {
+      name: "Request a call back",
+    });
+    await contact.waitFor();
+    await page.waitForFunction(
+      () => document.activeElement?.getAttribute("name") === "phone",
+    );
+    assert.match(
+      await contact.locator(".cd-demo").innerText(),
+      /not sent to Greedy Adventures/i,
+    );
+    assert.ok(
+      (await contact.getByLabel("Country calling code").locator("option").count()) >
+        5,
+    );
+    await contact.getByRole("button", { name: "Request a call back" }).click();
+    await contact
+      .getByRole("alert")
+      .getByText("Enter a phone number we can call.")
+      .waitFor();
+    await contact.getByLabel("Phone number").fill("12");
+    await contact.getByRole("button", { name: "Request a call back" }).click();
+    await contact
+      .getByRole("alert")
+      .getByText("Enter a phone number we can call.")
+      .waitFor();
+    await page.route("**/api/callback", (route) =>
+      route.fulfill({
+        status: 503,
+        json: { error: "Demo storage is not configured." },
+      }),
+    );
+    await contact.getByLabel("Phone number").fill("9876543210");
+    await contact.getByRole("button", { name: "Request a call back" }).click();
+    await contact
+      .getByRole("alert")
+      .getByText("Demo storage is not configured.")
+      .waitFor();
+    await page.keyboard.press("Escape");
+    await contact.waitFor({ state: "hidden" });
+
+    if (width === 390) {
+      await page.locator(".nav-menu-btn").click();
+      const mobileMenu = page.locator("#mobile-menu");
+      assert.equal(await mobileMenu.isVisible(), true);
+      assert.equal(
+        await mobileMenu.getByRole("link", { name: "Destinations" }).isVisible(),
+        true,
+      );
+      await page.locator(".nav-menu-btn").click();
+      assert.equal(await mobileMenu.isVisible(), false);
+    }
+
     console.log(
       width +
-        "px: homepage, overflow, contact, comparison, keyboard selection, review gate, storage failure, video element, minimize, chat retry, Escape passed.",
+        "px: homepage, overflow, sections, concierge comparison/booking gate/storage failure/chat fallback/video/minimize/retry/Escape, callback focus/disclosure/validation/failure/Escape passed.",
     );
     await page.close();
   }
+
+  // Unconfigured storage must answer truthfully rather than pretend to send.
+  const page = await browser.newPage();
+  const response = await page.request.post(`${base}/api/callback`, {
+    data: {
+      country: "IN",
+      dial: "+91",
+      phone: "00000",
+      interest: "Not sure yet",
+      question: "",
+      consent: true,
+    },
+  });
+  assert.equal(response.status(), 503);
+  const body = await response.json();
+  assert.match(body.error, /demo|database|configured/i);
+  console.log("Unconfigured callback API returned 503:", body.error);
+  await page.close();
+
+  // Public pages: legal copy, auth landing states, account/bookings states.
+  const page2 = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const checks = [
+    ["/privacy", /privacy/i],
+    ["/terms", /terms/i],
+    ["/cancellations", /cancellation/i],
+    ["/sign-in", /sign in/i],
+    ["/sign-up", /create account/i],
+    ["/forgot-password", /forgot password/i],
+    ["/reset-password", /new password/i],
+    ["/account", /account unavailable/i],
+    ["/bookings", /bookings unavailable/i],
+  ];
+  for (const [path, expected] of checks) {
+    const response = await page2.goto(base + path, {
+      waitUntil: "domcontentloaded",
+    });
+    assert.equal(response?.status(), 200, `${path} status`);
+    assert.match(await page2.locator("h1").innerText(), expected, path);
+  }
+  // Auth forms must fail closed when Supabase is not configured.
+  await page2.goto(base + "/sign-in", { waitUntil: "domcontentloaded" });
+  assert.match(
+    await page2.locator(".auth-note").innerText(),
+    /Authentication is not configured in this build/i,
+  );
+  assert.equal(
+    await page2.getByRole("button", { name: "Sign in" }).isDisabled(),
+    true,
+  );
+  await page2.goto(base + "/auth/callback", { waitUntil: "domcontentloaded" });
+  assert.match(page2.url(), /\/sign-in/);
+  console.log("Public pages and unconfigured auth states passed.");
+  await page2.close();
 } finally {
   await browser.close();
 }

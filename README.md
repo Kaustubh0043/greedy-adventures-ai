@@ -1,6 +1,8 @@
 # Greedy Adventures AI
 
-A responsive recreation of the Greedy Adventures homepage and a skydiving concierge for first-time jumpers. Open **Contact us** or **Ask us anything** to compare four sourced tandem packages, watch an official tandem film, or request a preferred date.
+A responsive recreation of the public Greedy Adventures front end with a skydiving concierge, Supabase accounts, booking requests, cancellation requests and demo callback requests.
+
+The app follows the official homepage structure and type scale, and uses the public package prices captured in [content/verified/catalog.ts](content/verified/catalog.ts). It is an independent assignment build, not the live Greedy Adventures service.
 
 ## Run locally
 
@@ -12,32 +14,67 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. The homepage, curated chat actions, comparison and booking review work without service credentials. Free-text questions require a Gemini key. Saving a request requires a configured database.
+Open http://localhost:3000. The homepage, curated chat actions, comparison and booking review work without service credentials. Free-text questions require a Gemini key. Accounts and saved requests require Supabase.
 
-| Server environment variable | Purpose |
-| --- | --- |
-| GOOGLE_GENERATIVE_AI_API_KEY | Gemini Developer API key |
-| GEMINI_MODEL | Defaults to gemini-3.5-flash-lite |
-| SUPABASE_URL | URL of your own Supabase project |
-| SUPABASE_SERVICE_ROLE_KEY | Server-side key for its REST API |
+### Environment
 
-Use a dedicated Supabase project. Run [001_requests.sql](supabase/migrations/001_requests.sql) in its SQL editor, set the environment variables and restart Next.js. The migration enables row-level security and restricts anonymous and authenticated clients. Only the server reads the reference after writing the explicitly confirmed request. A unique key covers retries and concurrent submissions. Reuse with different details returns a conflict. The submitted date expresses a preference. A reference identifies a request in the demo database. There is no payment, inventory or operator reservation integration.
+| Variable | Scope | Purpose |
+| --- | --- | --- |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | Server | Gemini Developer API key for free-text concierge answers |
+| `GEMINI_MODEL` | Server | Defaults to `gemini-3.5-flash-lite` |
+| `NEXT_PUBLIC_SUPABASE_URL` | Public | Supabase project URL, also used by the browser auth client |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public | Supabase anon key, constrained by row-level security |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server only | Writes booking and callback requests and records cancellations |
+| `SUPABASE_URL` | Server only | Optional alias for deployments that already use the earlier API-only template |
+| `NEXT_PUBLIC_ENABLE_GOOGLE_AUTH` | Public | Set to `true` only after the Google provider is configured in Supabase |
+
+Do not expose the service-role key to the browser. Use a dedicated Supabase project. Apply both migrations in order in the SQL editor:
+
+1. [001_requests.sql](supabase/migrations/001_requests.sql) — booking request table and service-role write policy.
+2. [002_accounts_callbacks.sql](supabase/migrations/002_accounts_callbacks.sql) — booking ownership, status and cancellation fields, the callback table, and owner-only read access.
+
+The migrations enable row-level security. Signed-in users can read only their own booking rows. The callback table has no client grants; only the server service role can insert or read it.
+
+For email confirmation, password reset and Google OAuth, add these redirect URLs in Supabase Auth:
+
+```text
+http://localhost:3000/auth/callback
+http://localhost:3000/reset-password
+```
+
+Set the Supabase Site URL to the app origin. Email confirmation links work through `/auth/callback`. Google sign-in is hidden unless `NEXT_PUBLIC_ENABLE_GOOGLE_AUTH=true`; no Google provider was verified for this build, so the default UI states that limitation instead of pretending the provider works.
+
+## What is implemented
+
+- **Recreated public site** — hero, destination rail, why cards, tandem packages, courses, reels, stories, finale and footer, using local copies of the public imagery.
+- **Accounts** — email/password sign-up and sign-in, email verification callback, forgot password, reset password, sign out, My account and My bookings.
+- **Booking requests** — explicit review and confirmation before saving; an idempotency key prevents duplicate writes; signed-in requests are attached to the account and visible only to that account.
+- **Cancellation requests** — a signed-in owner can record a cancellation request and optional note. This does not cancel a real reservation or trigger a refund.
+- **Demo callback requests** — the Contact us modal has a country code selector, phone validation, optional interest and question, keyboard close, focus handling, rate limiting, and a database record labelled `demo_only`.
+- **Policies** — `/privacy`, `/terms` and `/cancellations` reproduce the official public policy text with a clear notice that this app is an independent build.
+- **Concierge** — the existing AI SDK/Gemini tool flow is preserved. It renders grounded package cards, comparisons, destination cards, official reel videos, playable tandem film, an explicit booking review form, and a human callback fallback.
+
+### Demo boundaries
+
+Callback requests are stored only in this assignment's own Supabase project. They are **not sent to Greedy Adventures**, and no employee receives them. The UI and API response say so.
+
+Booking rows are requests for a preferred date, not reservations. No slot is held, no payment is taken, and no operator inventory is connected. Availability, eligibility and final pricing must be confirmed by the operator.
+
+The public package pages remain the source of truth. Official images and reel videos are referenced or copied from the public site for this technical exercise; remote video hosts may change.
 
 ## Concierge architecture
 
-The App Router serves the homepage and API routes. Client components own the thread, playback and draft form. The Gemini adapter calls a single read-only tool in [lib/ai/tools.ts](lib/ai/tools.ts). It streams a selection of approved sentences, package IDs and display types. React resolves those into Markdown, package cards, comparisons, galleries, films or booking controls. A user’s contact fields stay in the booking form and go only to the booking API at confirmation.
+The App Router serves the pages and API routes. Client components own the thread, playback and draft form. The Gemini adapter calls a single read-only tool in [lib/ai/tools.ts](lib/ai/tools.ts). It streams a selection of approved sentences, package IDs and display types. React resolves those into Markdown, package cards, comparisons, galleries, films or booking controls. Contact fields stay in the booking form and go only to the booking API at confirmation.
 
-The server validates chat history and booking input with Zod. Package amounts and currencies come from the [verified catalog](content/verified/catalog.ts). Free-text user messages and prior turns are untrusted. The model has no database tool and cannot provide a media URL or price to a card. Unknown questions lead to the official callback entry point. Review the operator’s current package page before relying on price or eligibility. Checked-in facts represent the retrieval date in the catalog.
+The server validates chat history, callback input and booking input with Zod. Package amounts and currencies come from the verified catalog. Free-text user messages and prior turns are untrusted. The model has no database tool and cannot provide a media URL or price to a card. Unknown questions lead to the official callback entry point.
 
-## SDK and model choice
+## SDK, model and database choices
 
-| Option | Fit for this build |
+| Choice | Status |
 | --- | --- |
-| Vercel AI SDK | Streams typed tool calls through a Next.js route and leaves the panel design to the application. Selected. |
-| assistant-ui | Provides accessible React thread primitives and adapters. Its additional thread runtime overlaps this small custom UI. |
-| CopilotKit | Supports generative UI and agent integration. This concierge needs one read-only tool and a separate transactional form. |
-
-Google lists free-tier input and output for the configured Flash-Lite model. Effective access and limits depend on the project. Use a free-tier project and verify model access in AI Studio. Free-tier prompts may be used to improve Google products. Keep personal contact details in the dedicated form. [Google pricing](https://ai.google.dev/gemini-api/docs/pricing) · [SDK research](ai-log/research/implementation.md)
+| Vercel AI SDK + Gemini adapter | Selected in [001-chat-sdk.md](ai-log/decisions/001-chat-sdk.md) and [002-ai-model.md](ai-log/decisions/002-ai-model.md). |
+| Supabase PostgreSQL + Auth | Extends the accepted database choice in [003-database.md](ai-log/decisions/003-database.md). Auth uses `@supabase/ssr` with cookie-bound clients. |
+| Google OAuth | Implemented conditionally but not verified in this environment. Disabled by default. |
 
 ## Checks
 
@@ -49,14 +86,18 @@ npm run build
 npm start -- --hostname 127.0.0.1 --port 3031
 ```
 
-In a second terminal run `node tests/browser.mjs`. Set `CHROME_PATH` for a different Chrome executable and `TEST_URL` for a different local server. Browser checks use synthetic contact details, intercept the final write, exercise the SDK stream with a fixture, and cover mobile and desktop. Adapter tests use an isolated REST fixture. Evidence lives in [ai-log/notes](ai-log/notes/).
+Then run `node tests/browser.mjs` in another terminal. Set `CHROME_PATH` for a different Chrome executable and `TEST_URL` for a different local server.
+
+The saved check outputs in [ai-log/notes](ai-log/notes/) are from this environment. Unit and adapter tests are deterministic. The browser checks use synthetic contact details and intercept the final booking write. **No live auth, Google OAuth, email delivery or live Supabase write was verified**, because no Supabase project credentials or Gemini key were configured locally.
 
 ## Operational limits
 
-The catalog covers one filming tier per tandem destination. Other tiers, training courses and destination guides link to the official site. Images and films depend on the official remote hosts. A human must confirm eligibility questions outside the corpus, availability and individualized cancellation charges. There is no authentication, transcript persistence or live inventory feed.
-
-Before making a public deployment, apply a per-IP rate-limit rule at the hosting edge to POST /api/chat and /api/booking, cap request body sizes, configure Gemini project quotas and restrict database access to authorized operators. The demo does not provision these hosting controls. Avoid logging request bodies and set retention limits for contact information in the Supabase project.
+- The catalog covers one filming tier per tandem destination. Other tiers, training courses and destination guides link to the official site.
+- Live availability, payments, operator confirmations and individualized cancellation charges are not integrated.
+- The in-process rate limiter protects one Node process only. Before a public deployment, add a hosting-level per-IP limit for `/api/chat`, `/api/booking`, `/api/callback` and the cancellation route, cap request body sizes, configure Gemini quotas and restrict database operators.
+- Avoid logging request bodies and set retention limits for contact information in Supabase.
+- The account system in this build is not the live Greedy Adventures account system. Records belong to this assignment database.
 
 ## Development history
 
-The [prompt index](ai-log/prompt-log.md) preserves the original assignment phases. This implementation continues commit 595088a and uses the existing homepage extraction. Decisions and dated evidence are in [ai-log](ai-log/). Earlier ChatGPT history remains pending manual import.
+The [prompt index](ai-log/prompt-log.md) preserves the original assignment phases. This implementation continues commit `70210fc`. Official page captures and the extracted DOM are in [ai-log/references](ai-log/references) and [ai-log/notes](ai-log/notes). Earlier ChatGPT history remains pending manual import.

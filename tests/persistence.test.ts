@@ -49,7 +49,7 @@ test("Supabase adapter retries and conflicts against an isolated REST fixture", 
     assert.ok(a);
     assert.equal(a, b);
     assert.equal(rows.size, 1);
-    assert.equal(rows.get(input.key)?.price, 400);
+    assert.equal(rows.get(input.key)?.price, 750);
     assert.equal(await save({ ...input, name: "Changed" }), null);
   } finally {
     if (oldUrl === undefined) delete process.env.SUPABASE_URL;
