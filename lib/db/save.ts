@@ -11,12 +11,16 @@ export async function save(
       process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "";
   if (!base || !token) throw Error("Storage unavailable");
   const url = new URL("/rest/v1/booking_requests", base);
-  const headers = {
+  // New-format secret keys (sb_secret_…) must not be sent as a Bearer token;
+  // GoTrue rejects them and PostgREST only needs the apikey header. Legacy
+  // service_role JWTs still require the Bearer form.
+  const headers: Record<string, string> = {
     apikey: token,
-    Authorization: "Bearer " + token,
     "Content-Type": "application/json",
     Prefer: "resolution=ignore-duplicates,return=minimal",
   };
+  if (!token.startsWith("sb_secret_"))
+    headers.Authorization = "Bearer " + token;
   const p = packages.find((item) => item.id === input.packageId)!;
   url.searchParams.set("on_conflict", "idempotency_key");
   const write = await fetch(url, {

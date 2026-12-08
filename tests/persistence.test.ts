@@ -59,3 +59,46 @@ test("Supabase adapter retries and conflicts against an isolated REST fixture", 
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
 });
+
+test("new-format secret keys never travel as a Bearer token", async () => {
+  let stored: Record<string, unknown> | undefined;
+  let seenApikey: string | undefined;
+  let seenAuthorization: string | undefined;
+  const server = createServer(async (req, res) => {
+    if (req.method === "POST") {
+      seenApikey = req.headers.apikey as string | undefined;
+      seenAuthorization = req.headers.authorization;
+      let body = "";
+      for await (const part of req) body += part;
+      stored = { ...JSON.parse(body), id: crypto.randomUUID() };
+      res.writeHead(201).end();
+      return;
+    }
+    res.end(JSON.stringify([stored]));
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const oldUrl = process.env.SUPABASE_URL,
+    oldKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  process.env.SUPABASE_URL =
+    "http://127.0.0.1:" + (server.address() as AddressInfo).port;
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "sb_secret_fixture";
+  try {
+    const reference = await save({
+      key: crypto.randomUUID(),
+      date: "2099-01-01",
+      email: "guest@example.invalid",
+      name: "Demo Guest",
+      confirmed: true as const,
+      packageId: "pokhara-deluxe",
+    });
+    assert.ok(reference);
+    assert.equal(seenApikey, "sb_secret_fixture");
+    assert.equal(seenAuthorization, undefined);
+  } finally {
+    if (oldUrl === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = oldUrl;
+    if (oldKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = oldKey;
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
