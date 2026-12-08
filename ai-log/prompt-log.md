@@ -31,3 +31,10 @@ Timestamps are the times on the Cursor messages that contained those prompts. Th
 | 008 | 2026-12-08 | OpenCode (DeepSeek V4.1 Flash Free) | [prompts/008-branded-auth-emails.md](prompts/008-branded-auth-emails.md) | recorded |
 
 Agent note: OpenCode was used as a supplementary coding agent after the previous agents reached their usage limits. The selected model was DeepSeek V4.1 Flash Free. It continues the existing implementation rather than restarting it, and this prompt was saved verbatim before application code changed.
+
+| ID | Date | Source | File | Status |
+| --- | --- | --- | --- | --- |
+| 009 | 2026-12-08 | OpenAI Codex | [prompts/009-final-refinements.md](prompts/009-final-refinements.md) | recorded |
+| 010 | 2026-12-08 | OpenAI Codex | [prompts/010-screenshot-context.md](prompts/010-screenshot-context.md) | recorded |
+| 011 | 2026-12-08 | OpenAI Codex | [prompts/011-google-button-scope.md](prompts/011-google-button-scope.md) | recorded |
+| 012 | 2026-12-08 | OpenAI Codex | [prompts/012-final-mobile-release.md](prompts/012-final-mobile-release.md) | recorded |

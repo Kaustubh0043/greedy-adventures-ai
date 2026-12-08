@@ -9,8 +9,7 @@ The app follows the official homepage structure and type scale, and uses the pub
 The configured build is deployed at
 <https://greedy-adventures-ai-ashen.vercel.app/> on Vercel. It uses the same
 Supabase project for accounts, booking requests and demo callback requests.
-Google sign-in and Gemini free-text answers are live. Email delivery is not
-configured; see [Operational limits](#operational-limits). This remains an
+Google sign-in and Gemini free-text answers are live. Signup confirmation delivery through Gmail SMTP was verified on 2026-12-08; see [Operational limits](#operational-limits). This remains an
 independent assignment deployment, not the live Greedy Adventures service.
 
 ## Run locally
@@ -68,6 +67,12 @@ manually. That folder has the confirmation and password-reset HTML, the subject
 lines, and the rules the markup follows (inline CSS, no web fonts or images,
 `{{ .ConfirmationURL }}` unchanged).
 
+The Google button appears above the email fields on both authentication pages.
+Open the [confirmation preview](supabase/email-templates/previews/confirm-signup.html)
+or [password reset preview](supabase/email-templates/previews/recovery.html) locally.
+These previews use dummy destinations. Paste the parent folder’s templates into
+Supabase. [Local verification results](ai-log/notes/009-auth-refinements.md).
+
 ## What is implemented
 
 - **Recreated public site** — hero, destination rail, why cards, tandem packages, courses, reels, stories, finale and footer, using local copies of the public imagery.
@@ -112,7 +117,7 @@ npm start -- --hostname 127.0.0.1 --port 3031
 
 Then run `node tests/browser.mjs` in another terminal. Set `CHROME_PATH` for a different Chrome executable and `TEST_URL` for a different local server.
 
-The saved check outputs in [ai-log/notes](ai-log/notes/) are from this environment. Unit and adapter tests are deterministic. The browser checks use synthetic contact details and intercept the final booking write. Live Supabase Auth, Google OAuth, Gemini answers and booking/callback writes were verified on 2026-12-08 against the assessment project; email delivery was not. See [2026-12-08-live-services.md](ai-log/notes/2026-12-08-live-services.md).
+The saved check outputs in [ai-log/notes](ai-log/notes/) are from this environment. Unit and adapter tests are deterministic. The browser checks use synthetic contact details and intercept the final booking write. Live Supabase Auth, Google OAuth, Gemini answers and booking/callback writes were verified on 2026-12-08 against the assessment project. Signup confirmation delivery was verified separately; the password-reset email flow still needs an end-to-end check. See [2026-12-08-live-services.md](ai-log/notes/2026-12-08-live-services.md).
 
 ## Operational limits
 

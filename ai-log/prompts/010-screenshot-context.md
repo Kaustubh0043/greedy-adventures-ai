@@ -1,0 +1,1 @@
+wait i'll paste the screenshots so you will understand easily(see the official site with .com domain we need same pages like this sign in and sign up) and also ihave added the image of that confirmationURL text
