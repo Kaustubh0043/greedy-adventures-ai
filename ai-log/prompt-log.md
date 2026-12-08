@@ -38,3 +38,4 @@ Agent note: OpenCode was used as a supplementary coding agent after the previous
 | 010 | 2026-12-08 | OpenAI Codex | [prompts/010-screenshot-context.md](prompts/010-screenshot-context.md) | recorded |
 | 011 | 2026-12-08 | OpenAI Codex | [prompts/011-google-button-scope.md](prompts/011-google-button-scope.md) | recorded |
 | 012 | 2026-12-08 | OpenAI Codex | [prompts/012-final-mobile-release.md](prompts/012-final-mobile-release.md) | recorded |
+| 013 | 2026-12-08 | OpenAI Codex | [prompts/013-account-avatar.md](prompts/013-account-avatar.md) | recorded |

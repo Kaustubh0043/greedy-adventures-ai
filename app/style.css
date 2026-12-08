@@ -2578,7 +2578,7 @@ svg {
   font-size: 17px;
 }
 
-.account-who span {
+.account-who > div > span {
   display: block;
   color: var(--ga-muted);
   font-size: 13.5px;
