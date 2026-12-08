@@ -132,19 +132,29 @@ failed confirmation looked like a silent redirect. Fixed by:
 The configured browser run passed again after the change
 (`browser-checks-configured.txt`), along with typecheck, lint and 25 unit tests.
 
-Known limitation at this state: without custom SMTP, email/password sign-up only
-delivers confirmation to project team addresses (2 messages per hour). See
-`## Not verified`.
+Custom SMTP was then configured with Gmail (`smtp.gmail.com:465`, app password,
+sender `Kaustubhjadhav0043@gmail.com`). A real sign-up delivered a confirmation
+email to the project owner's inbox, so delivery no longer depends on Supabase's
+built-in mailer. Gmail replies were sent as `Greedy Adventures`.
+
+Branded confirmation and reset templates were added under
+[`supabase/email-templates`](../email-templates/README.md). Supabase stores
+templates in the dashboard, so the files are the source and are pasted into
+Authentication → Emails. They are table-based with inline CSS, no images or web
+fonts, and keep `{{ .ConfirmationURL }}` unchanged.
+
+Limits of this setup: the sender is a Gmail address rather than a domain,
+deliverability is best-effort and can land in spam, and Gmail allows roughly 500
+recipients per day. Password-reset delivery was configured but not exercised
+end to end.
 
 ## Not verified
 
-- SMTP delivery. Confirmation was switched back on at the end of the day, but
-  no custom SMTP server is configured. Supabase's built-in mailer only sends to
-  project team addresses and is limited to 2 messages per hour, so confirmation
-  and password-reset delivery to other addresses is untested and will fail with
-  "Email address not authorized". Google accounts are confirmed by the provider
-  and are unaffected.
-- A custom domain and Resend domain verification.
+- Password-reset email delivery. The template and SMTP are configured, but no
+  reset link was exercised end to end. Confirmation delivery to
+  `Kaustubhjadhav0043@gmail.com` was observed.
+- A custom domain and Resend domain verification. The assessment uses Gmail SMTP,
+  so mail shows a Gmail sender and can be filtered as spam.
 - Live availability, payments, operator confirmations or refunds. These are out
   of scope and no integration claims are made.
 - Google-only sign-in. Both email/password and Google remain available; hiding

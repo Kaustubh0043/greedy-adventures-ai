@@ -60,6 +60,14 @@ sign-in is hidden unless `NEXT_PUBLIC_ENABLE_GOOGLE_AUTH=true`; the provider and
 redirect chain were verified end to end on the assessment deployment on
 2026-12-08.
 
+### Auth email templates
+
+Supabase keeps Auth email templates in the dashboard, so the branded versions
+live in [supabase/email-templates](supabase/email-templates) and are pasted in
+manually. That folder has the confirmation and password-reset HTML, the subject
+lines, and the rules the markup follows (inline CSS, no web fonts or images,
+`{{ .ConfirmationURL }}` unchanged).
+
 ## What is implemented
 
 - **Recreated public site** — hero, destination rail, why cards, tandem packages, courses, reels, stories, finale and footer, using local copies of the public imagery.
@@ -111,7 +119,14 @@ The saved check outputs in [ai-log/notes](ai-log/notes/) are from this environme
 - The catalog covers one filming tier per tandem destination. Other tiers, training courses and destination guides link to the official site.
 - Live availability, payments, operator confirmations and individualized cancellation charges are not integrated.
 - The in-process rate limiter protects one Node process only. On Vercel it is per-instance, so it is not a real public limit. Before public traffic, add a hosting-level per-IP limit for `/api/chat`, `/api/booking`, `/api/callback` and the cancellation route, cap request body sizes, configure Gemini quotas and restrict database operators.
-- Email confirmation is enabled on the assessment project, but no custom SMTP server is configured. Supabase's built-in mailer only delivers to project team addresses and is capped at 2 messages per hour, so confirmation and reset links reach only those addresses; other addresses fail with "Email address not authorized". Configure custom SMTP (Resend with a verified domain in production, or a Gmail app password for a short assessment) before relying on email/password sign-up. Google accounts are confirmed by the provider and are unaffected.
+- Email confirmation is enabled on the assessment project and delivered through
+  custom Gmail SMTP, verified by receiving a real confirmation email on
+  2026-12-08. The sender is a Gmail address, deliverability is best-effort and
+  mail can land in spam, and Gmail caps sending at roughly 500 recipients per
+  day. Supabase's built-in mailer remains the fallback; it only reaches project
+  team addresses. For production, use a verified domain with Resend or a similar
+  transactional provider. Google accounts are confirmed by the provider and are
+  unaffected.
 - Avoid logging request bodies and set retention limits for contact information in Supabase.
 - The account system in this build is not the live Greedy Adventures account system. Records belong to this assignment database.
 
