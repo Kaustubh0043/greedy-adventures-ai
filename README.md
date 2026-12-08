@@ -4,6 +4,15 @@ A responsive recreation of the public Greedy Adventures front end with a skydivi
 
 The app follows the official homepage structure and type scale, and uses the public package prices captured in [content/verified/catalog.ts](content/verified/catalog.ts). It is an independent assignment build, not the live Greedy Adventures service.
 
+## Live assessment deployment
+
+The configured build is deployed at
+<https://greedy-adventures-ai-ashen.vercel.app/> on Vercel. It uses the same
+Supabase project for accounts, booking requests and demo callback requests.
+Google sign-in and Gemini free-text answers are live. Email delivery is not
+configured; see [Operational limits](#operational-limits). This remains an
+independent assignment deployment, not the live Greedy Adventures service.
+
 ## Run locally
 
 Use Node.js 22.13 or later in the Node 22 series. From the repository root:
@@ -35,14 +44,19 @@ Do not expose the service-role key to the browser. Use a dedicated Supabase proj
 
 The migrations enable row-level security. Signed-in users can read only their own booking rows. The callback table has no client grants; only the server service role can insert or read it.
 
-For email confirmation, password reset and Google OAuth, add these redirect URLs in Supabase Auth:
+For email confirmation, password reset and Google OAuth, allow the callback
+route on each origin you use. Set the Supabase Site URL to that origin as well:
 
 ```text
 http://localhost:3000/auth/callback
-http://localhost:3000/reset-password
+https://greedy-adventures-ai-ashen.vercel.app/auth/callback
 ```
 
-Set the Supabase Site URL to the app origin. Email confirmation links work through `/auth/callback`. Google sign-in is hidden unless `NEXT_PUBLIC_ENABLE_GOOGLE_AUTH=true`; no Google provider was verified for this build, so the default UI states that limitation instead of pretending the provider works.
+Email confirmation and reset links return through `/auth/callback`, which
+exchanges the code or token before redirecting to `/account` or
+`/reset-password`. Google sign-in is hidden unless
+`NEXT_PUBLIC_ENABLE_GOOGLE_AUTH=true`; the provider and redirect chain were
+verified end to end on the assessment deployment on 2026-12-08.
 
 ## What is implemented
 
@@ -74,7 +88,7 @@ The server validates chat history, callback input and booking input with Zod. Pa
 | --- | --- |
 | Vercel AI SDK + Gemini adapter | Selected in [001-chat-sdk.md](ai-log/decisions/001-chat-sdk.md) and [002-ai-model.md](ai-log/decisions/002-ai-model.md). |
 | Supabase PostgreSQL + Auth | Extends the accepted database choice in [003-database.md](ai-log/decisions/003-database.md). Auth uses `@supabase/ssr` with cookie-bound clients. |
-| Google OAuth | Implemented conditionally but not verified in this environment. Disabled by default. |
+| Google OAuth | Verified end to end on the assessment deployment (2026-12-08). Hidden unless `NEXT_PUBLIC_ENABLE_GOOGLE_AUTH=true`. |
 
 ## Checks
 
@@ -88,16 +102,17 @@ npm start -- --hostname 127.0.0.1 --port 3031
 
 Then run `node tests/browser.mjs` in another terminal. Set `CHROME_PATH` for a different Chrome executable and `TEST_URL` for a different local server.
 
-The saved check outputs in [ai-log/notes](ai-log/notes/) are from this environment. Unit and adapter tests are deterministic. The browser checks use synthetic contact details and intercept the final booking write. **No live auth, Google OAuth, email delivery or live Supabase write was verified**, because no Supabase project credentials or Gemini key were configured locally.
+The saved check outputs in [ai-log/notes](ai-log/notes/) are from this environment. Unit and adapter tests are deterministic. The browser checks use synthetic contact details and intercept the final booking write. Live Supabase Auth, Google OAuth, Gemini answers and booking/callback writes were verified on 2026-12-08 against the assessment project; email delivery was not. See [2026-12-08-live-services.md](ai-log/notes/2026-12-08-live-services.md).
 
 ## Operational limits
 
 - The catalog covers one filming tier per tandem destination. Other tiers, training courses and destination guides link to the official site.
 - Live availability, payments, operator confirmations and individualized cancellation charges are not integrated.
-- The in-process rate limiter protects one Node process only. Before a public deployment, add a hosting-level per-IP limit for `/api/chat`, `/api/booking`, `/api/callback` and the cancellation route, cap request body sizes, configure Gemini quotas and restrict database operators.
+- The in-process rate limiter protects one Node process only. On Vercel it is per-instance, so it is not a real public limit. Before public traffic, add a hosting-level per-IP limit for `/api/chat`, `/api/booking`, `/api/callback` and the cancellation route, cap request body sizes, configure Gemini quotas and restrict database operators.
+- Email confirmation is temporarily disabled on the assessment project because no SMTP domain is available. Configure custom SMTP (for example Resend with a verified domain) and turn confirmation back on before relying on email/password sign-up.
 - Avoid logging request bodies and set retention limits for contact information in Supabase.
 - The account system in this build is not the live Greedy Adventures account system. Records belong to this assignment database.
 
 ## Development history
 
-The [prompt index](ai-log/prompt-log.md) preserves the original assignment phases. This implementation continues commit `70210fc`. Official page captures and the extracted DOM are in [ai-log/references](ai-log/references) and [ai-log/notes](ai-log/notes). Earlier ChatGPT history remains pending manual import.
+The [prompt index](ai-log/prompt-log.md) preserves the original assignment phases. This implementation continues commit `70210fc`. Official page captures and the extracted DOM are in [ai-log/references](ai-log/references) and [ai-log/notes](ai-log/notes). Earlier ChatGPT history remains pending manual import. The live service pass and Vercel deployment are recorded in [2026-12-08-live-services.md](ai-log/notes/2026-12-08-live-services.md).

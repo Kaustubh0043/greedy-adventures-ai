@@ -17,7 +17,9 @@ that came back. Do not add results that were not produced in this environment.
 | `unit-tests.txt` | Latest `npm test` output (unit and REST-fixture tests). |
 | `production-build.txt` | Latest `npm run build` output and route table. |
 | `browser-checks.txt` | Latest Playwright functional run against the production build. |
+| `browser-checks-configured.txt` | Playwright run against the same build with live Supabase, Google and Gemini configured. |
 | `2026-12-08-verification.md` | What was checked during the site replication pass, fixes made, and what remains unverified. |
+| `2026-12-08-live-services.md` | Supabase migrations, real auth and booking writes, Google OAuth, Gemini and the Vercel deployment, with remaining gaps. |
 
 Screenshots live in `ai-log/references/verification/`:
 

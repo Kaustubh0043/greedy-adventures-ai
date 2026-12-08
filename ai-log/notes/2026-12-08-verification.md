@@ -12,7 +12,7 @@ build was checked at 1440px, 1920px and 390px.
 | --- | --- |
 | `npm run typecheck` | Exit 0, no diagnostics (`typecheck.txt`). |
 | `npm run lint` | Exit 0, no warnings or errors (`lint.txt`). |
-| `npm test` | 24 passed, 0 failed (`unit-tests.txt`). |
+| `npm test` | 25 passed, 0 failed (`unit-tests.txt`). |
 | `npm run build` | Exit 0, 18 routes, proxy compiled (`production-build.txt`). |
 | `node tests/browser.mjs` | Passed at 1440px and 390px (`browser-checks.txt`). |
 
@@ -60,15 +60,18 @@ checked widths. The deliberate differences are:
   page exposes its "Ask us anything" button inside the finale section.
 - The callback modal carries an explicit demo-only disclosure.
 
-## Not verified
+## Not verified in this pass
 
-- Gemini free-text answers: no `GOOGLE_GENERATIVE_AI_API_KEY` in this
-  environment.
-- Supabase Auth sign-up, sign-in, email confirmation, password reset, account
-  page and bookings list: no Supabase project credentials.
-- Google OAuth: not configured or verified; hidden unless
-  `NEXT_PUBLIC_ENABLE_GOOGLE_AUTH=true`.
-- Live database writes and email delivery.
+This pass ran without service credentials, so it did not include live auth,
+Google OAuth, Gemini, database writes or a deployment. Those were checked
+separately after the project was configured; see
+[2026-12-08-live-services.md](2026-12-08-live-services.md).
+
+Still not verified after the live pass:
+
+- SMTP delivery, email confirmation and password-reset email delivery: no custom
+  domain was available, and confirmation was temporarily disabled.
+- A custom domain and Resend domain verification.
 - Live availability, payments or operator confirmations; these are explicitly
-  out of scope.
-- Deployment. Nothing was sent to Vercel.
+  out of scope and no integration claims are made.
+- Google-only sign-in. Both email/password and Google remain available.
