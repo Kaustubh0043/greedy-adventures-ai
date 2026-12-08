@@ -27,5 +27,6 @@ Timestamps are the times on the Cursor messages that contained those prompts. Th
 | 004 | 2026-12-07 | Cursor | [prompts/004-kilo-homepage-visual-correction.md](prompts/004-kilo-homepage-visual-correction.md) | recorded |
 | 005 | 2026-12-07 23:20 IST | OpenCode (DeepSeek V4.1 Flash Free) | [prompts/005-opencode-full-site-replication.md](prompts/005-opencode-full-site-replication.md) | recorded |
 | 006 | 2026-12-08 | OpenCode (DeepSeek V4.1 Flash Free) | [prompts/006-live-services-and-deployment.md](prompts/006-live-services-and-deployment.md) | recorded, secrets redacted |
+| 007 | 2026-12-08 | OpenCode (DeepSeek V4.1 Flash Free) | [prompts/007-confirm-email-and-notices.md](prompts/007-confirm-email-and-notices.md) | recorded |
 
 Agent note: OpenCode was used as a supplementary coding agent after the previous agents reached their usage limits. The selected model was DeepSeek V4.1 Flash Free. It continues the existing implementation rather than restarting it, and this prompt was saved verbatim before application code changed.

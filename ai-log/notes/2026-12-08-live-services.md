@@ -38,7 +38,9 @@ in `tests/persistence.test.ts` asserts that header shape.
 
 - `external.email: true`
 - `external.google: true` after the provider was configured
-- `mailer_autoconfirm: true` while confirmation was temporarily disabled
+- `mailer_autoconfirm: true` while confirmation was temporarily disabled; the
+  user re-enabled confirmation later the same day, and a follow-up check
+  reported `mailer_autoconfirm: false`
 - `disable_signup: false`
 
 A temporary user was created through the admin API and signed in with the
@@ -110,11 +112,38 @@ button, and the Google button rendered. Output is saved as
 The script now branches on whether `/sign-in` shows the unconfigured notice, so
 the same file covers both credentialed and credential-free runs.
 
+## Confirmation re-enabled and callback notices
+
+After the first live pass, the user turned email confirmation back on. A check of
+`GET /auth/v1/settings` then reported `mailer_autoconfirm: false`,
+`external.email: true` and `external.google: true`.
+
+That exposed a UI gap: `/auth/callback` redirected failures to
+`/sign-in?notice=link-expired`, but the sign-in page ignored the parameter, so a
+failed confirmation looked like a silent redirect. Fixed by:
+
+- Mapping only known notice codes (`link-expired`, `oauth-failed`,
+  `authentication-unavailable`) to text on `/sign-in`, so an arbitrary query
+  string cannot inject copy onto a credential page.
+- Redirecting Supabase OAuth error callbacks (`?error=...`) to
+  `/sign-in?notice=oauth-failed` instead of dropping them.
+- Asserting both notices in `tests/browser.mjs`.
+
+The configured browser run passed again after the change
+(`browser-checks-configured.txt`), along with typecheck, lint and 25 unit tests.
+
+Known limitation at this state: without custom SMTP, email/password sign-up only
+delivers confirmation to project team addresses (2 messages per hour). See
+`## Not verified`.
+
 ## Not verified
 
-- SMTP delivery. No custom domain is available, so email confirmation was
-  temporarily disabled and left off for this assessment. Password-reset email
-  delivery is likewise untested.
+- SMTP delivery. Confirmation was switched back on at the end of the day, but
+  no custom SMTP server is configured. Supabase's built-in mailer only sends to
+  project team addresses and is limited to 2 messages per hour, so confirmation
+  and password-reset delivery to other addresses is untested and will fail with
+  "Email address not authorized". Google accounts are confirmed by the provider
+  and are unaffected.
 - A custom domain and Resend domain verification.
 - Live availability, payments, operator confirmations or refunds. These are out
   of scope and no integration claims are made.

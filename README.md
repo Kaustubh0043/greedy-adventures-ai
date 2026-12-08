@@ -54,9 +54,11 @@ https://greedy-adventures-ai-ashen.vercel.app/auth/callback
 
 Email confirmation and reset links return through `/auth/callback`, which
 exchanges the code or token before redirecting to `/account` or
-`/reset-password`. Google sign-in is hidden unless
-`NEXT_PUBLIC_ENABLE_GOOGLE_AUTH=true`; the provider and redirect chain were
-verified end to end on the assessment deployment on 2026-12-08.
+`/reset-password`. Failed or expired links and OAuth failures land on
+`/sign-in` with an explanatory message instead of a silent redirect. Google
+sign-in is hidden unless `NEXT_PUBLIC_ENABLE_GOOGLE_AUTH=true`; the provider and
+redirect chain were verified end to end on the assessment deployment on
+2026-12-08.
 
 ## What is implemented
 
@@ -109,7 +111,7 @@ The saved check outputs in [ai-log/notes](ai-log/notes/) are from this environme
 - The catalog covers one filming tier per tandem destination. Other tiers, training courses and destination guides link to the official site.
 - Live availability, payments, operator confirmations and individualized cancellation charges are not integrated.
 - The in-process rate limiter protects one Node process only. On Vercel it is per-instance, so it is not a real public limit. Before public traffic, add a hosting-level per-IP limit for `/api/chat`, `/api/booking`, `/api/callback` and the cancellation route, cap request body sizes, configure Gemini quotas and restrict database operators.
-- Email confirmation is temporarily disabled on the assessment project because no SMTP domain is available. Configure custom SMTP (for example Resend with a verified domain) and turn confirmation back on before relying on email/password sign-up.
+- Email confirmation is enabled on the assessment project, but no custom SMTP server is configured. Supabase's built-in mailer only delivers to project team addresses and is capped at 2 messages per hour, so confirmation and reset links reach only those addresses; other addresses fail with "Email address not authorized". Configure custom SMTP (Resend with a verified domain in production, or a Gmail app password for a short assessment) before relying on email/password sign-up. Google accounts are confirmed by the provider and are unaffected.
 - Avoid logging request bodies and set retention limits for contact information in Supabase.
 - The account system in this build is not the live Greedy Adventures account system. Records belong to this assignment database.
 

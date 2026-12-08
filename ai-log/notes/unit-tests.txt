@@ -6,127 +6,127 @@ TAP version 13
 # Subtest: valid explicit request passes
 ok 1 - valid explicit request passes
   ---
-  duration_ms: 7.1415
+  duration_ms: 5.8542
   ...
 # Subtest: reject {"confirmed":false}
 ok 2 - reject {"confirmed":false}
   ---
-  duration_ms: 0.7901
+  duration_ms: 0.781
   ...
 # Subtest: reject {}
 ok 3 - reject {}
   ---
-  duration_ms: 0.2908
+  duration_ms: 0.3369
   ...
 # Subtest: reject {"date":"2020-01-01"}
 ok 4 - reject {"date":"2020-01-01"}
   ---
-  duration_ms: 0.2825
+  duration_ms: 0.2301
   ...
 # Subtest: reject {"date":"2099-02-30"}
 ok 5 - reject {"date":"2099-02-30"}
   ---
-  duration_ms: 0.2665
+  duration_ms: 0.208
   ...
 # Subtest: reject {"packageId":"invented"}
 ok 6 - reject {"packageId":"invented"}
   ---
-  duration_ms: 0.1718
+  duration_ms: 0.1178
   ...
 # Subtest: reject {"price":1}
 ok 7 - reject {"price":1}
   ---
-  duration_ms: 0.3558
+  duration_ms: 0.1809
   ...
 # Subtest: reject {"email":"invalid"}
 ok 8 - reject {"email":"invalid"}
   ---
-  duration_ms: 0.5656
+  duration_ms: 0.3769
   ...
 # Subtest: reject {"name":"  "}
 ok 9 - reject {"name":"  "}
   ---
-  duration_ms: 0.8135
+  duration_ms: 0.9069
   ...
 # Subtest: reject {"key":"retry"}
 ok 10 - reject {"key":"retry"}
   ---
-  duration_ms: 0.9763
+  duration_ms: 0.5743
   ...
 # Subtest: a complete callback request passes
 ok 11 - a complete callback request passes
   ---
-  duration_ms: 6.3802
+  duration_ms: 4.6214
   ...
 # Subtest: optional interest and question keep their defaults
 ok 12 - optional interest and question keep their defaults
   ---
-  duration_ms: 0.9758
+  duration_ms: 0.5429
   ...
 # Subtest: reject ["phone"]
 ok 13 - reject ["phone"]
   ---
-  duration_ms: 0.4948
+  duration_ms: 0.2966
   ...
 # Subtest: reject ["phone"]
 ok 14 - reject ["phone"]
   ---
-  duration_ms: 0.2153
+  duration_ms: 0.122
   ...
 # Subtest: reject ["phone"]
 ok 15 - reject ["phone"]
   ---
-  duration_ms: 0.2694
+  duration_ms: 0.1802
   ...
 # Subtest: reject ["country"]
 ok 16 - reject ["country"]
   ---
-  duration_ms: 0.1552
+  duration_ms: 0.1022
   ...
 # Subtest: reject ["dial"]
 ok 17 - reject ["dial"]
   ---
-  duration_ms: 0.228
+  duration_ms: 0.1656
   ...
 # Subtest: reject ["question"]
 ok 18 - reject ["question"]
   ---
-  duration_ms: 0.2898
+  duration_ms: 0.2348
   ...
 # Subtest: reject ["consent"]
 ok 19 - reject ["consent"]
   ---
-  duration_ms: 0.493
+  duration_ms: 0.3586
   ...
 # Subtest: reject ["extra"]
 ok 20 - reject ["extra"]
   ---
-  duration_ms: 0.5706
+  duration_ms: 0.3567
   ...
 # Subtest: phone is stored with its dialling code and no spaces
 ok 21 - phone is stored with its dialling code and no spaces
   ---
-  duration_ms: 0.3395
+  duration_ms: 0.1757
   ...
 # Subtest: the in-process limiter blocks after its window limit
 ok 22 - the in-process limiter blocks after its window limit
   ---
-  duration_ms: 0.3591
+  duration_ms: 0.1895
   ...
 # Subtest: account and callback migrations keep ownership and demo delivery explicit
 ok 23 - account and callback migrations keep ownership and demo delivery explicit
   ---
-  duration_ms: 0.8157
+  duration_ms: 0.8298
   ...
 # Subtest: Supabase adapter retries and conflicts against an isolated REST fixture
 ok 24 - Supabase adapter retries and conflicts against an isolated REST fixture
   ---
-  duration_ms: 140.7295
+  duration_ms: 95.6632
   ...
 # Subtest: new-format secret keys never travel as a Bearer token
 ok 25 - new-format secret keys never travel as a Bearer token
   ---
-  duration_ms: 26.8763
+  duration_ms: 18.8329
   ...
 1..25
 # tests 25
@@ -136,4 +136,4 @@ ok 25 - new-format secret keys never travel as a Bearer token
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 889.9582
+# duration_ms 595.0122

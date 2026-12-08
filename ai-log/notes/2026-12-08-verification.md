@@ -70,7 +70,10 @@ separately after the project was configured; see
 Still not verified after the live pass:
 
 - SMTP delivery, email confirmation and password-reset email delivery: no custom
-  domain was available, and confirmation was temporarily disabled.
+  domain was available, so confirmation was disabled during this pass. It was
+  re-enabled afterwards; see
+  [2026-12-08-live-services.md](2026-12-08-live-services.md) for the resulting
+  built-in-mailer limits.
 - A custom domain and Resend domain verification.
 - Live availability, payments or operator confirmations; these are explicitly
   out of scope and no integration claims are made.
