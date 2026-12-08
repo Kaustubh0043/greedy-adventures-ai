@@ -1,0 +1,4 @@
+1440px: homepage, overflow, sections, concierge comparison/booking gate/storage failure/chat fallback/video/minimize/retry/Escape, callback focus/disclosure/validation/failure/Escape passed.
+390px: homepage, overflow, sections, concierge comparison/booking gate/storage failure/chat fallback/video/minimize/retry/Escape, callback focus/disclosure/validation/failure/Escape passed.
+Configured callback API rejected invalid input with 400.
+Public pages and configured auth states passed.

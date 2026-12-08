@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 
 const base = process.env.TEST_URL || "http://127.0.0.1:3031";
+const signInHtml = await fetch(`${base}/sign-in`).then((r) => r.text());
+const configured = !signInHtml.includes("Authentication is not configured");
 const browser = await chromium.launch({
   executablePath:
     process.env.CHROME_PATH ||
@@ -173,27 +175,36 @@ try {
     await page.close();
   }
 
-  // Unconfigured storage must answer truthfully rather than pretend to send.
+  // Storage: unconfigured must answer truthfully; configured must reject
+  // invalid input before writing a row.
   const page = await browser.newPage();
-  const response = await page.request.post(`${base}/api/callback`, {
-    data: {
-      country: "IN",
-      dial: "+91",
-      phone: "00000",
-      interest: "Not sure yet",
-      question: "",
-      consent: true,
-    },
-  });
-  assert.equal(response.status(), 503);
-  const body = await response.json();
-  assert.match(body.error, /demo|database|configured/i);
-  console.log("Unconfigured callback API returned 503:", body.error);
+  if (!configured) {
+    const response = await page.request.post(`${base}/api/callback`, {
+      data: {
+        country: "IN",
+        dial: "+91",
+        phone: "00000",
+        interest: "Not sure yet",
+        question: "",
+        consent: true,
+      },
+    });
+    assert.equal(response.status(), 503);
+    const body = await response.json();
+    assert.match(body.error, /demo|database|configured/i);
+    console.log("Unconfigured callback API returned 503:", body.error);
+  } else {
+    const response = await page.request.post(`${base}/api/callback`, {
+      data: { country: "IN", phone: "1" },
+    });
+    assert.equal(response.status(), 400);
+    console.log("Configured callback API rejected invalid input with 400.");
+  }
   await page.close();
 
   // Public pages: legal copy, auth landing states, account/bookings states.
   const page2 = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  const checks = [
+  const pages = [
     ["/privacy", /privacy/i],
     ["/terms", /terms/i],
     ["/cancellations", /cancellation/i],
@@ -201,29 +212,53 @@ try {
     ["/sign-up", /create account/i],
     ["/forgot-password", /forgot password/i],
     ["/reset-password", /new password/i],
-    ["/account", /account unavailable/i],
-    ["/bookings", /bookings unavailable/i],
   ];
-  for (const [path, expected] of checks) {
+  for (const [path, expected] of pages) {
     const response = await page2.goto(base + path, {
       waitUntil: "domcontentloaded",
     });
     assert.equal(response?.status(), 200, `${path} status`);
     assert.match(await page2.locator("h1").innerText(), expected, path);
   }
-  // Auth forms must fail closed when Supabase is not configured.
-  await page2.goto(base + "/sign-in", { waitUntil: "domcontentloaded" });
-  assert.match(
-    await page2.locator(".auth-note").innerText(),
-    /Authentication is not configured in this build/i,
-  );
-  assert.equal(
-    await page2.getByRole("button", { name: "Sign in" }).isDisabled(),
-    true,
-  );
+
+  if (!configured) {
+    for (const [path, expected] of [
+      ["/account", /account unavailable/i],
+      ["/bookings", /bookings unavailable/i],
+    ]) {
+      const response = await page2.goto(base + path, {
+        waitUntil: "domcontentloaded",
+      });
+      assert.equal(response?.status(), 200, `${path} status`);
+      assert.match(await page2.locator("h1").innerText(), expected, path);
+    }
+    await page2.goto(base + "/sign-in", { waitUntil: "domcontentloaded" });
+    assert.match(
+      await page2.locator(".auth-note").innerText(),
+      /Authentication is not configured in this build/i,
+    );
+    assert.equal(
+      await page2.getByRole("button", { name: "Sign in" }).isDisabled(),
+      true,
+    );
+    console.log("Public pages and unconfigured auth states passed.");
+  } else {
+    for (const path of ["/account", "/bookings"]) {
+      await page2.goto(base + path, { waitUntil: "domcontentloaded" });
+      assert.match(page2.url(), /\/sign-in/, `${path} redirects to sign-in`);
+    }
+    await page2.goto(base + "/sign-in", { waitUntil: "domcontentloaded" });
+    assert.equal(await page2.locator(".auth-note").count(), 0);
+    assert.equal(
+      await page2.getByRole("button", { name: "Sign in" }).isDisabled(),
+      false,
+    );
+    const google = page2.getByRole("button", { name: "Continue with Google" });
+    if (await google.count()) assert.equal(await google.isVisible(), true);
+    console.log("Public pages and configured auth states passed.");
+  }
   await page2.goto(base + "/auth/callback", { waitUntil: "domcontentloaded" });
   assert.match(page2.url(), /\/sign-in/);
-  console.log("Public pages and unconfigured auth states passed.");
   await page2.close();
 } finally {
   await browser.close();
