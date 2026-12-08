@@ -261,7 +261,6 @@ export default function Concierge() {
         ref={dialog}
         className="concierge-dlg"
         aria-label="Greedy Adventures jump concierge"
-        onClose={reset}
       >
         <div className="panel">
           <div className="bar">
