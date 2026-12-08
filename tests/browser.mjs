@@ -257,6 +257,29 @@ try {
     if (await google.count()) assert.equal(await google.isVisible(), true);
     console.log("Public pages and configured auth states passed.");
   }
+  await page2.goto(base + "/sign-in?notice=link-expired", {
+    waitUntil: "domcontentloaded",
+  });
+  assert.match(
+    await page2.locator(".form-notice").innerText(),
+    /expired or was already used/i,
+  );
+
+  // Supabase redirects OAuth failures back with an `error` code; those must be
+  // explained rather than dropped as a bare sign-in page.
+  await page2.goto(base + "/auth/callback?error=access_denied", {
+    waitUntil: "domcontentloaded",
+  });
+  if (configured) {
+    assert.match(page2.url(), /notice=oauth-failed/);
+    assert.match(
+      await page2.locator(".form-notice").innerText(),
+      /did not finish/i,
+    );
+  } else {
+    assert.match(page2.url(), /notice=authentication-unavailable/);
+  }
+
   await page2.goto(base + "/auth/callback", { waitUntil: "domcontentloaded" });
   assert.match(page2.url(), /\/sign-in/);
   await page2.close();

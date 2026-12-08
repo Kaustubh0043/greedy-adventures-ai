@@ -14,6 +14,9 @@ export async function GET(request: NextRequest) {
   const supabase = await supabaseServer();
   if (!supabase) return NextResponse.redirect(new URL("/sign-in", url));
 
+  if (url.searchParams.get("error"))
+    return NextResponse.redirect(new URL("/sign-in?notice=oauth-failed", url));
+
   const code = url.searchParams.get("code");
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type");

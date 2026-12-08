@@ -21,9 +21,11 @@ const copy: Record<Mode, { button: string; heading: string }> = {
 export default function AuthForm({
   mode,
   next,
+  initialNotice,
 }: {
   mode: Mode;
   next?: string;
+  initialNotice?: string;
 }) {
   const router = useRouter();
   const [name, setName] = useState("");
@@ -32,7 +34,7 @@ export default function AuthForm({
   const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState(initialNotice ?? "");
   const configured = isSupabaseConfigured();
 
   async function submit(event: React.FormEvent) {
