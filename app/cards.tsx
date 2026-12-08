@@ -1,25 +1,31 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import {
-  destinations,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Play,
+} from "lucide-react";
+import {
   packages,
-  photo,
-  video,
-  poster,
-  money,
-  contact,
   reels,
+  money,
+  moneySymbol,
   type Destination,
+  type ImageRef,
   type Package,
   type Reel,
 } from "@/content/verified/catalog";
+import { OpenCallback } from "./callback";
+
 export function Picture({
   image,
   alt,
+  className,
 }: {
-  image: ReturnType<typeof photo>;
+  image: ImageRef;
   alt?: string;
+  className?: string;
 }) {
   const [failed, setFailed] = useState(false);
   return failed ? (
@@ -28,28 +34,195 @@ export function Picture({
     <img
       src={image.src}
       alt={alt ?? image.alt}
+      className={className}
+      loading="lazy"
       onError={() => setFailed(true)}
     />
   );
 }
+
 export function Destination({ item }: { item: Destination }) {
   return (
-    <a className="place-card" href={item.url} aria-label={item.name}>
-      <Picture image={item.image} alt={item.alt} />
-      {item.flag && (
-        <img className="flag" src={item.flag} alt="" aria-hidden />
-      )}
-      <div className="content">
-        <h3 className="name">{item.name}</h3>
-        <div className="meta">
-          {item.altitude && item.altitude + " ft  "}
-          {item.price && item.priceLabel}
-        </div>
+    <a className="place" href={item.url} aria-label={item.name}>
+      <Picture image={item.image} alt={item.image.alt} className="place-img" />
+      <div className="place-body">
+        <img className="place-flag" src={item.flag} alt="" aria-hidden />
+        <h3 className="place-name">{item.name}</h3>
+        {item.altitude || item.priceLabel ? (
+          <dl className="place-spec">
+            {item.altitude && (
+              <div>
+                <dt>Altitude</dt>
+                <dd>{item.altitude}</dd>
+              </div>
+            )}
+            {item.priceLabel && (
+              <div>
+                <dt>From</dt>
+                <dd>{item.priceLabel}</dd>
+              </div>
+            )}
+          </dl>
+        ) : (
+          <dl className="place-spec" />
+        )}
       </div>
-      <button className="overlay-btn" aria-hidden />
     </a>
   );
 }
+
+export type ExperienceCardItem = {
+  name: string;
+  place: string;
+  duration: string;
+  meta: [string, string];
+  priceLabel: string;
+  image: ImageRef;
+  flag: string;
+  source: string;
+};
+
+export function ExperienceCard({ item }: { item: ExperienceCardItem }) {
+  return (
+    <a className="course" href={item.source}>
+      <div className="course-img">
+        <Picture image={item.image} alt={item.image.alt} />
+        <span className="course-tag">{item.duration}</span>
+      </div>
+      <div className="course-body">
+        <h3>{item.name}</h3>
+        <div className="course-meta">
+          {item.meta.map((value) => (
+            <span key={value}>{value}</span>
+          ))}
+        </div>
+        <div className="course-foot">
+          <p className="course-price">
+            From <strong>{item.priceLabel}</strong>
+          </p>
+          <span className="course-loc">
+            <img className="flag" src={item.flag} alt="" aria-hidden />
+            <span className="fit">{item.place}</span>
+          </span>
+        </div>
+      </div>
+    </a>
+  );
+}
+
+export function packageCard(p: Package): ExperienceCardItem {
+  return {
+    name: p.name,
+    place: p.place,
+    duration: p.duration,
+    meta: p.meta,
+    priceLabel: moneySymbol(p),
+    image: p.image,
+    flag: p.flag,
+    source: p.source,
+  };
+}
+
+export function ReelCard({ reel }: { reel: Reel }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function toggle() {
+    const node = video.current;
+    if (!node || failed) return;
+    if (playing) {
+      node.pause();
+      setPlaying(false);
+      return;
+    }
+    if (!node.getAttribute("src")) node.setAttribute("src", reel.video);
+    try {
+      await node.play();
+      setPlaying(true);
+    } catch {
+      setFailed(true);
+    }
+  }
+
+  return (
+    <figure
+      className={`reel-card ${playing ? "" : "paused"}`}
+      onClick={toggle}
+      role="button"
+      tabIndex={0}
+      aria-label={`${reel.title} in ${reel.country}: ${reel.caption}`}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          void toggle();
+        }
+      }}
+    >
+      <video
+        ref={video}
+        aria-hidden
+        loop
+        muted
+        playsInline
+        preload="none"
+        poster={reel.poster}
+      />
+      <span className="reel-loc">
+        <img src={reel.flag} alt="" aria-hidden />
+        {reel.country}
+      </span>
+      <figcaption>
+        <strong>{reel.title}</strong>
+        <span>{reel.caption}</span>
+      </figcaption>
+      {failed && <span className="reel-fallback">Video unavailable</span>}
+    </figure>
+  );
+}
+
+export function ReelRail() {
+  const rail = useRef<HTMLDivElement>(null);
+  function move(direction: number) {
+    rail.current?.scrollBy({
+      left: direction * rail.current.clientWidth * 0.8,
+      behavior: "smooth",
+    });
+  }
+  return (
+    <>
+      <div className="reel-nav">
+        <button
+          type="button"
+          className="round-btn"
+          aria-label="Previous: Reels from jumpers"
+          onClick={() => move(-1)}
+        >
+          <ChevronLeft />
+        </button>
+        <button
+          type="button"
+          className="round-btn"
+          aria-label="More: Reels from jumpers"
+          onClick={() => move(1)}
+        >
+          <ChevronRight />
+        </button>
+      </div>
+      <section
+        className="reels"
+        aria-label="Reels from jumpers"
+        ref={rail}
+        tabIndex={0}
+      >
+        {reels.map((reel) => (
+          <ReelCard key={reel.video + reel.poster} reel={reel} />
+        ))}
+      </section>
+    </>
+  );
+}
+
 export function Jump({
   p,
   choose,
@@ -58,63 +231,30 @@ export function Jump({
   choose?: (p: Package) => void;
 }) {
   return (
-    <article className="jump-card">
-      <div style={{ position: "relative" }}>
-        <Picture image={p.image} alt={p.image.alt || p.name} />
-        <span className="badge">{p.duration}</span>
-      </div>
-      <div className="body">
-        <div className="place">{p.place}</div>
+    <article className="chat-package">
+      <Picture image={p.image} alt={p.image.alt || p.name} />
+      <div className="chat-package-body">
+        <span className="chat-tag">{p.duration}</span>
         <h3>{p.name}</h3>
-        {p.tier && <p>{p.tier}</p>}
+        <p className="chat-place">
+          {p.place} · {p.tier}
+        </p>
         <p>{p.includes}</p>
-        <div className="price">{money(p)} / person</div>
-      </div>
-      <div className="cta">
-        {choose ? (
-          <button onClick={() => choose(p)}>Plan this jump ↗</button>
-        ) : (
-          <a href={p.source}>Explore package ↗</a>
-        )}
-      </div>
-    </article>
-  );
-}
-type CourseItem = {
-  id: string;
-  name: string;
-  days: string;
-  detail: string;
-  price: string;
-  image: ReturnType<typeof photo>;
-  source: string;
-};
-export function Course({
-  c,
-  choose,
-}: {
-  c: CourseItem;
-  choose?: (c: CourseItem) => void;
-}) {
-  return (
-    <article className="course-card">
-      <Picture image={c.image} alt={c.name} />
-      <div className="body">
-        <div className="days">{c.days}</div>
-        <h3>{c.name}</h3>
-        <p>{c.detail}</p>
-        <div className="price">{c.price} / person</div>
-      </div>
-      <div className="cta">
-        {choose ? (
-          <button onClick={() => choose(c)}>Plan this course ↗</button>
-        ) : (
-          <a href={c.source}>Explore course ↗</a>
-        )}
+        <div className="chat-package-foot">
+          <strong>{moneySymbol(p)}</strong>
+          {choose ? (
+            <button type="button" onClick={() => choose(p)}>
+              Plan this jump
+            </button>
+          ) : (
+            <a href={p.source}>Official page ↗</a>
+          )}
+        </div>
       </div>
     </article>
   );
 }
+
 export function Compare({ items }: { items: Package[] }) {
   return (
     <div className="compare">
@@ -127,7 +267,7 @@ export function Compare({ items }: { items: Package[] }) {
                 {p.place} · {p.tier}
               </th>
               <td>
-                {money(p)}
+                <strong>{money(p)}</strong>
                 <br />
                 {p.duration}
                 <br />
@@ -140,9 +280,10 @@ export function Compare({ items }: { items: Package[] }) {
     </div>
   );
 }
+
 export function Gallery() {
   return (
-    <div className="grid">
+    <div className="gallery-grid">
       {packages.map((p) => (
         <a key={p.id} href={p.image.src}>
           <Picture image={p.image} alt={p.name} />
@@ -151,60 +292,76 @@ export function Gallery() {
     </div>
   );
 }
+
 export function Film() {
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState(false);
   const reel = reels[index];
   const next = () => setIndex((i) => (i + 1) % reels.length);
   const prev = () => setIndex((i) => (i - 1 + reels.length) % reels.length);
-  if (failed) {
+  if (failed)
     return (
-      <a className="human" href={video}>
+      <a className="human" href={reel.video}>
         Open the official tandem film ↗
       </a>
     );
-  }
   return (
-    <section className="memories-wrap">
-      <div className="reel">
+    <section className="film">
+      <div className="film-video">
         <video
+          key={reel.video}
           onError={() => setFailed(true)}
           controls
           playsInline
-          preload="none"
+          preload="metadata"
           poster={reel.poster}
-          src={video}
-          aria-label={reel.caption}
-        >
-          <a href={video}>Open the official film</a>
-        </video>
-        {reel.badge && <span className="badge">{reel.badge}</span>}
-        <div className="caption">
-          <h3>{reel.title}</h3>
-          <p>{reel.caption}</p>
-        </div>
+          src={reel.video}
+          aria-label={`${reel.title} in ${reel.country}: ${reel.caption}`}
+        />
+        <span className="reel-loc">
+          <img src={reel.flag} alt="" aria-hidden />
+          {reel.country}
+        </span>
       </div>
-      <div className="reel-nav">
-        <button onClick={prev} aria-label="Previous">‹</button>
-        <div className="dots">
-          {reels.map((_, i) => (
-            <button
-              key={i}
-              className={i === index ? "dot active" : "dot"}
-              onClick={() => setIndex(i)}
-              aria-label={`Reel ${i + 1}`}
-            />
-          ))}
+      <div className="film-copy">
+        <div>
+          <strong>{reel.title}</strong>
+          <span>{reel.caption}</span>
         </div>
-        <button onClick={next} aria-label="Next">›</button>
+        <div className="reel-nav">
+          <button
+            type="button"
+            className="round-btn"
+            aria-label="Previous film"
+            onClick={prev}
+          >
+            <ChevronLeft />
+          </button>
+          <span className="film-count">
+            {index + 1} / {reels.length}
+          </span>
+          <button
+            type="button"
+            className="round-btn"
+            aria-label="Next film"
+            onClick={next}
+          >
+            <ChevronRight />
+          </button>
+        </div>
       </div>
     </section>
   );
 }
+
 export function Human() {
   return (
-    <a className="human" href={contact}>
-      Request a callback from Greedy Adventures <ArrowUpRight size={16} />
-    </a>
+    <OpenCallback className="human">
+      Ask a person to call you back <ArrowUpRight size={15} />
+    </OpenCallback>
   );
+}
+
+export function PlayIcon() {
+  return <Play aria-hidden />;
 }

@@ -1,258 +1,351 @@
-import Link from "next/link";
-import Concierge, { OpenChat } from "./concierge";
+"use client";
+import { useRef } from "react";
 import {
-  Picture,
-  Destination,
-  Jump,
-  Course,
-  Film,
-} from "./cards";
-import {
-  photo,
-  link,
   destinations,
   packages,
-  reels,
-  contact,
+  courses,
+  stories,
+  IMAGES,
 } from "@/content/verified/catalog";
+import {
+  Destination,
+  ExperienceCard,
+  ReelCard,
+  packageCard,
+  Picture,
+} from "./cards";
+import { OpenCallback } from "./callback";
+import { OpenChat } from "./concierge";
+import { reels } from "@/content/verified/catalog";
 
-const courses = [
-  {
-    id: "a-license",
-    name: "A License Course",
-    days: "16 days · 25 jumps",
-    detail: "USPA A License",
-    price: "From ฿155,800",
-    image: photo(22),
-    source: link(16).href,
-  },
-  {
-    id: "aff",
-    name: "AFF Course",
-    days: "8 days · 7 jumps",
-    detail: "Equipment Included",
-    price: "From ฿85,800",
-    image: photo(24),
-    source: link(17).href,
-  },
-];
+function RailButtons({
+  rail,
+}: {
+  rail: React.RefObject<HTMLElement | null>;
+}) {
+  function move(direction: number) {
+    rail.current?.scrollBy({
+      left: direction * rail.current.clientWidth * 0.8,
+      behavior: "smooth",
+    });
+  }
+  return (
+    <div className="reel-nav">
+      <button
+        type="button"
+        className="round-btn"
+        aria-label="Previous"
+        onClick={() => move(-1)}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+        >
+          <path d="m15 6-6 6 6 6" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        className="round-btn"
+        aria-label="More"
+        onClick={() => move(1)}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+        >
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+  );
+}
 
-const features = [
+const why = [
   {
+    className: "c-sky",
     title: "Vetted dropzones",
-    desc: "Every dropzone is checked against verified safety and operating standards.",
+    copy: "Licensed. Rated. Checked.",
+    icon: (
+      <svg viewBox="0 0 40 40" aria-hidden>
+        <path
+          d="M20 4 7 9v9c0 8.3 5.5 15.6 13 18 7.5-2.4 13-9.7 13-18V9L20 4Z"
+          fill="currentColor"
+        />
+        <path
+          d="m14 20 4.5 4.5L27 16"
+          fill="none"
+          stroke="#fff"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="3"
+        />
+      </svg>
+    ),
   },
   {
+    className: "c-sun",
     title: "Pick your date",
-    desc: "Choose your preferred jump date and we handle the rest.",
+    copy: "Confirmed on WhatsApp",
+    icon: (
+      <svg viewBox="0 0 40 40" aria-hidden>
+        <rect
+          fill="#fff"
+          height="27"
+          rx="6"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          width="30"
+          x="5"
+          y="8"
+        />
+        <path d="M5 14a6 6 0 0 1 6-6h18a6 6 0 0 1 6 6v2H5Z" fill="currentColor" />
+        <path
+          d="M13 4v7M27 4v7"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeWidth="3"
+        />
+        <circle cx="20" cy="25.5" fill="currentColor" r="5.5" />
+        <path
+          d="m17.6 25.6 1.7 1.7 3.2-3.4"
+          fill="none"
+          stroke="#fff"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+        />
+      </svg>
+    ),
   },
   {
-    title: "Clear package prices",
-    desc: "Transparent pricing with inclusions listed for every package.",
+    className: "c-mint",
+    title: "The price you see",
+    copy: "No surprises at the desk",
+    icon: (
+      <svg viewBox="0 0 40 40" aria-hidden>
+        <path
+          d="M5 8.5V18a3 3 0 0 0 .9 2.1l14.5 14.5a3 3 0 0 0 4.2 0l9.5-9.5a3 3 0 0 0 0-4.2L19.6 6.4A3 3 0 0 0 17.5 5.5H8A3 3 0 0 0 5 8.5Z"
+          fill="currentColor"
+        />
+        <circle cx="12.5" cy="13" fill="#fff" r="3" />
+      </svg>
+    ),
   },
   {
-    title: "Weather rescheduling",
-    desc: "If weather prevents a jump, move your date or get a refund.",
+    className: "c-lilac",
+    title: "Free weather reschedule",
+    copy: "Or your money back",
+    icon: (
+      <svg viewBox="0 0 40 40" aria-hidden>
+        <circle cx="15" cy="14" fill="#FFC53D" r="7" />
+        <path
+          d="M12 33a8 8 0 1 1 2-15.7A10 10 0 0 1 33 21a6 6 0 0 1-1 12H12Z"
+          fill="currentColor"
+        />
+      </svg>
+    ),
   },
 ];
-
-const Icon = ({ name }: { name: string }) => {
-  const icons: Record<string, React.ReactElement> = {
-    dropzone: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 3v18h18" /><circle cx="12" cy="12" r="4" />
-      </svg>
-    ),
-    date: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
-      </svg>
-    ),
-    price: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <line x1="12" y1="1" x2="12" y2="23" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-      </svg>
-    ),
-    weather: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M13 13V3" /><path d="M5 12h14" /><path d="M5 5l7 7" />
-      </svg>
-    ),
-  };
-  return icons[name] || <span />;
-};
 
 export default function Home() {
+  const places = useRef<HTMLElement>(null);
+  const experiences = useRef<HTMLElement>(null);
+  const learn = useRef<HTMLElement>(null);
+  const memories = useRef<HTMLElement>(null);
+
   return (
     <>
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <header>
-        <Link href="/" aria-label="Greedy Adventures home">
-          <Picture image={photo(1)} alt="Greedy Adventures" />
-        </Link>
-        <div className="nav-wrap">
-          <Link href="#destinations">Destinations</Link>
-          <Link href="#learn">Learn</Link>
-          <Link href={link(4).href}>Blog</Link>
-        </div>
-        <div className="nav-actions">
-          <OpenChat>Contact us ↗</OpenChat>
-          <a href="/sign-in" className="signin">
-            Sign in
-          </a>
-        </div>
-      </header>
       <main id="main">
         <section className="hero">
-          <Picture image={photo(0)} alt="Skydivers in freefall above the horizon" />
+          <Picture image={IMAGES.hero} className="hero-bg" />
+          <div className="hero-shade" />
           <div className="hero-content">
             <h1>Find your kind of adventure</h1>
-            <p>Skydive around the world</p>
-            <div className="hero-buttons">
-              <a href="#destinations" className="btn-white">
+            <p className="hero-sub">Skydive around the world</p>
+            <div className="hero-btns">
+              <a href="#destinations" className="btn btn-white">
                 Destinations
               </a>
-              <a href="#learn" className="btn-dark">
+              <a href="#learn" className="btn btn-dark">
                 Learn
               </a>
             </div>
           </div>
-          <div className="scroll-down">
-            <span>Scroll down</span>
-          </div>
+          <a
+            className="hero-scroll"
+            href="#destinations"
+            aria-label="Scroll to destinations"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </a>
         </section>
 
-        <section className="wrap" id="destinations">
-          <div className="section-head">
+        <section className="wrap places-block" id="destinations">
+          <div className="places-head">
             <h2>Where to next?</h2>
+            <RailButtons rail={places} />
           </div>
-          <div className="places">
+          <section
+            className="places"
+            aria-label="Destinations"
+            ref={places}
+            tabIndex={0}
+          >
             {destinations.map((item) => (
               <Destination key={item.name} item={item} />
             ))}
-          </div>
+          </section>
         </section>
 
-        <section className="band">
-          <div className="section-head" style={{ textAlign: "center" }}>
-            <h2 style={{ fontSize: "46px", letterSpacing: "0.69px" }}>
-              Why Greedy Adventures
-            </h2>
-          </div>
-          <div className="reasons-grid">
-            {features.map((f, i) => (
-              <div key={f.title} className="reason">
-                <div className="icon">
-                  <Icon name={["dropzone", "date", "price", "weather"][i]} />
+        <section className="wrap why-block">
+          <h2 className="h2" id="whyTitle">
+            Why Greedy Adventures
+          </h2>
+          <ul className="why-grid" aria-labelledby="whyTitle">
+            {why.map((item) => (
+              <li className={`why-card ${item.className}`} key={item.title}>
+                <div className="why-art" aria-hidden>
+                  {item.icon}
                 </div>
-                <h3>{f.title}</h3>
-                <p>{f.desc}</p>
-              </div>
+                <h3>{item.title}</h3>
+                <p>{item.copy}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
-        <section className="wrap">
-          <div className="section-head">
-            <h2>Pick your first jump</h2>
+        <section className="wrap block" id="experiences">
+          <div className="block-head">
+            <div>
+              <p className="label">Experiences</p>
+              <h2 className="h2">Pick your first jump</h2>
+            </div>
+            <RailButtons rail={experiences} />
           </div>
-          <div className="grid">
-            {packages.map((p) => (
-              <Jump key={p.id} p={p} />
+          <section
+            className="courses"
+            aria-label="Skydiving experiences"
+            ref={experiences}
+            tabIndex={0}
+          >
+            {packages.map((item) => (
+              <ExperienceCard key={item.id} item={packageCard(item)} />
             ))}
-          </div>
+          </section>
         </section>
 
-        <section className="wrap" id="learn">
-          <div className="section-head">
-            <h2>Ready to jump on your own?</h2>
+        <section className="wrap block" id="learn">
+          <div className="block-head">
+            <div>
+              <p className="label">Learn</p>
+              <h2 className="h2">Ready to jump on your own?</h2>
+            </div>
+            <RailButtons rail={learn} />
           </div>
-          <div className="pair">
-            {courses.map((c) => (
-              <Course key={c.id} c={c} />
+          <section
+            className="courses"
+            aria-label="Skydiving courses"
+            ref={learn}
+            tabIndex={0}
+          >
+            {courses.map((item) => (
+              <ExperienceCard key={item.id} item={item} />
             ))}
-          </div>
+          </section>
         </section>
 
-        <section className="band" id="memories">
-          <div className="section-head" style={{ textAlign: "center" }}>
-            <h2 style={{ fontSize: "46px", letterSpacing: "0.69px" }}>
-              From the plane door
+        <section className="wrap block" id="memories">
+          <div className="block-head">
+            <div>
+              <p className="label">Memories</p>
+              <h2 className="h2">From the plane door</h2>
+            </div>
+            <RailButtons rail={memories} />
+          </div>
+          <section
+            className="reels"
+            aria-label="Reels from jumpers"
+            ref={memories}
+            tabIndex={0}
+          >
+            {reels.map((reel) => (
+              <ReelCard key={reel.video + reel.poster} reel={reel} />
+            ))}
+          </section>
+        </section>
+
+        <section className="wrap block stories-block">
+          <div className="block-head">
+            <div>
+              <p className="label">From the blog</p>
+              <h2 className="h2" id="blogTitle">
+                Read before you jump
+              </h2>
+            </div>
+          </div>
+          <ul className="stories" aria-labelledby="blogTitle">
+            {stories.map((story) => (
+              <li className="story" key={story.url}>
+                <a className="story-link" href={story.url}>
+                  <div className="story-img">
+                    <Picture image={story.image} alt={story.image.alt} />
+                  </div>
+                  <h3>{story.title}</h3>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="finale" id="contact">
+          <img
+            className="finale-bg"
+            src={IMAGES.finale.src}
+            alt=""
+            aria-hidden
+          />
+          <div className="wrap finale-cta">
+            <h2>
+              Nervous?
+              <br />
+              Good.
+              <br />
+              Ask away.
             </h2>
-          </div>
-          <Film />
-        </section>
-
-        <section className="wrap">
-          <div className="section-head">
-            <h2>Read before you jump</h2>
-          </div>
-          <div className="stories">
-            {[0, 1, 2].map((i) => (
-              <a key={i} href={link(18 + i).href} className="story-card">
-                <Picture image={photo(37 + i)} alt={link(18 + i).text} />
-                <div className="content">
-                  <h3>{link(18 + i).text}</h3>
-                </div>
-                <button className="overlay-btn" aria-hidden />
-              </a>
-            ))}
-          </div>
-        </section>
-
-        <section className="contact" id="contact">
-          <Picture image={photo(0)} alt="Tandem skydivers in freefall" />
-          <div className="contact-content">
-            <h2>Nervous? Good. Ask away.</h2>
             <p>
-              Not sure where to start? Ask the Greedy Adventures team anything
-              about your first jump.
+              The questions first-timers ask most. Anything else, leave your
+              number and a real person calls you back.
             </p>
-            <OpenChat className="btn-wa">Ask us anything ↗</OpenChat>
+            <OpenChat className="btn btn-dark btn-wa">
+              Ask us anything
+            </OpenChat>
+            <OpenCallback className="finale-callback">
+              Or request a call back
+            </OpenCallback>
           </div>
         </section>
       </main>
-      <footer>
-        <div className="footer-grid">
-          <div className="footer-brand">
-            <Link href="/" aria-label="Greedy Adventures home">
-              <Picture image={photo(1)} alt="Greedy Adventures" />
-            </Link>
-          </div>
-          <nav>
-            <div className="footer-col">
-              <h4>Explore</h4>
-              <Link href="#destinations">Destinations</Link>
-              <Link href="#learn">Learn</Link>
-              <Link href={link(4).href}>Blog</Link>
-            </div>
-            <div className="footer-col">
-              <h4>Account</h4>
-              <Link href="/sign-in">Sign in</Link>
-              <Link href={link(24).href}>My bookings</Link>
-              <Link href={link(25).href}>My account</Link>
-            </div>
-            <div className="footer-col">
-              <h4>Policies</h4>
-              <Link href={link(22).href}>Contact us</Link>
-              <Link href={link(23).href}>Cancellations</Link>
-              <Link href={link(26).href}>Privacy</Link>
-              <Link href={link(27).href}>Terms</Link>
-            </div>
-          </nav>
-        </div>
-        <div className="footer-bottom">
-          <span className="copy">&copy; Greedy Adventures. All rights reserved.</span>
-          <div className="links">
-            <Link href={link(23).href}>Cancellations</Link>
-            <Link href={link(26).href}>Privacy</Link>
-            <Link href={link(27).href}>Terms</Link>
-          </div>
-        </div>
-      </footer>
-      <Concierge />
     </>
   );
 }

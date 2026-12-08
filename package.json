@@ -13,6 +13,8 @@
     "@ai-sdk/google": "^3",
     "@fontsource/inter": "^5",
     "@fontsource/league-gothic": "^5",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "ai": "^6",
     "lucide-react": "^0.577.0",
     "motion": "^12",

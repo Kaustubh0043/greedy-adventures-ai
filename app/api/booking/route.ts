@@ -1,6 +1,15 @@
 import { booking } from "@/lib/booking/request";
 import { save } from "@/lib/db/save";
+import { currentUser } from "@/lib/supabase/server";
+import { clientKey, rateLimit } from "@/lib/rate-limit";
+
 export async function POST(req: Request) {
+  const limited = rateLimit("booking:" + clientKey(req), 6, 60_000);
+  if (!limited.allowed)
+    return Response.json(
+      { error: "Too many requests. Try again in a minute." },
+      { status: 429, headers: { "Retry-After": String(limited.retryAfter) } },
+    );
   const data = booking.safeParse(await req.json().catch(() => null));
   if (!data.success)
     return Response.json(
@@ -8,9 +17,10 @@ export async function POST(req: Request) {
       { status: 400 },
     );
   try {
-    const reference = await save(data.data);
+    const { user } = await currentUser();
+    const reference = await save(data.data, user?.id);
     return reference
-      ? Response.json({ reference })
+      ? Response.json({ reference, attachedToAccount: Boolean(user) })
       : Response.json(
           { error: "This request key was already used." },
           { status: 409 },

@@ -2,15 +2,22 @@
 import { useEffect, useRef, useState } from "react";
 import { DefaultChatTransport, readUIMessageStream } from "ai";
 import { MotionConfig, motion } from "motion/react";
-import { ArrowUp, MessageCircle, Minus, RotateCcw, X } from "lucide-react";
+import {
+  ArrowUp,
+  Headset,
+  MessageCircle,
+  Minus,
+  RotateCcw,
+  X,
+} from "lucide-react";
 import { guidance } from "@/content/verified/guidance";
 import Markdown from "react-markdown";
 import {
   packages,
   destinations,
   facts,
-  photo,
-  link,
+  IMAGES,
+  moneySymbol,
   type Package,
 } from "@/content/verified/catalog";
 import {
@@ -23,6 +30,8 @@ import {
   Picture,
 } from "./cards";
 import Booking from "./booking";
+import { OpenCallback } from "./callback";
+
 type Reply = {
   intro?: (keyof typeof guidance)[];
   view: string;
@@ -30,19 +39,32 @@ type Reply = {
   text: string;
 };
 type Turn = { role: "user" | "assistant"; content: string; reply?: Reply };
+
 const shortcuts = [
   ["Find my first jump", "packages"],
   ["Compare packages", "compare"],
   ["Watch the experience", "video"],
   ["Plan my booking", "booking"],
 ];
-export function OpenChat({ children, className }: { children: React.ReactNode; className?: string }) {
+
+export function OpenChat({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
-    <button className={className} onClick={() => window.dispatchEvent(new Event("open-concierge"))}>
+    <button
+      type="button"
+      className={className}
+      onClick={() => window.dispatchEvent(new Event("open-concierge"))}
+    >
       {children}
     </button>
   );
 }
+
 function Rich({ reply }: { reply: Reply }) {
   const [selected, select] = useState<Package>();
   const items = reply.ids.length
@@ -52,16 +74,26 @@ function Rich({ reply }: { reply: Reply }) {
   if (reply.view === "video") return <Film />;
   if (reply.view === "gallery") return <Gallery />;
   if (reply.view === "destinations")
-    return destinations.map((item) => (
-      <Destination key={item.name} item={item} />
-    ));
+    return (
+      <div className="rich-places">
+        {destinations.map((item) => (
+          <Destination key={item.name} item={item} />
+        ))}
+      </div>
+    );
   if (["packages", "compare", "booking"].includes(reply.view))
     return (
       <>
-        {reply.view === "compare" && <Compare items={items} />}{" "}
+        {reply.view === "compare" && <Compare items={items} />}
         {items.map((p) => (
           <Jump key={p.id} p={p} choose={select} />
         ))}
+        {reply.view === "booking" && items.length === 1 && (
+          <p className="chat-hint">
+            Choose <strong>Plan this jump</strong> to pick a preferred date.
+            Nothing is saved until you review and confirm.
+          </p>
+        )}
       </>
     );
   return (
@@ -71,6 +103,7 @@ function Rich({ reply }: { reply: Reply }) {
       </Markdown>
       {["weight", "dubaiLimits", "abuLimits"].includes(reply.view) ? (
         <a
+          className="chat-source"
           href={
             packages[
               reply.view === "weight" ? 3 : reply.view === "abuLimits" ? 2 : 0
@@ -80,13 +113,16 @@ function Rich({ reply }: { reply: Reply }) {
           Official package details ↗
         </a>
       ) : ["weather", "cancellation"].includes(reply.view) ? (
-        <a href={link(23).href}>Cancellation policy ↗</a>
+        <a className="chat-source" href="/cancellations">
+          Cancellation policy ↗
+        </a>
       ) : (
         <Human />
       )}
     </>
   );
 }
+
 export default function Concierge() {
   const dialog = useRef<HTMLDialogElement>(null),
     scroll = useRef<HTMLDivElement>(null),
@@ -96,6 +132,7 @@ export default function Concierge() {
     [input, setInput] = useState(""),
     [busy, setBusy] = useState(""),
     [error, setError] = useState("");
+
   useEffect(() => {
     const open = () => dialog.current?.showModal();
     window.addEventListener("open-concierge", open);
@@ -104,10 +141,12 @@ export default function Concierge() {
       active.current?.abort();
     };
   }, []);
+
   useEffect(() => {
     if (follow.current && scroll.current)
       scroll.current.scrollTop = scroll.current.scrollHeight;
   }, [turns, busy, error]);
+
   function reset() {
     active.current?.abort();
     active.current = null;
@@ -116,6 +155,7 @@ export default function Concierge() {
     setError("");
     setInput("");
   }
+
   async function send(history: Turn[]) {
     if (active.current) return;
     const controller = new AbortController();
@@ -173,7 +213,7 @@ export default function Concierge() {
     } catch {
       if (!controller.signal.aborted)
         setError(
-          "The live concierge is unavailable. Retry, explore the packages below or request a callback.",
+          "The live concierge is unavailable. Retry, explore the packages below or ask a person to call you back.",
         );
     } finally {
       if (active.current === controller) {
@@ -182,6 +222,7 @@ export default function Concierge() {
       }
     }
   }
+
   function shortcut(title: string, view: string) {
     follow.current = true;
     setError("");
@@ -191,42 +232,65 @@ export default function Concierge() {
       { role: "assistant", content: view, reply: { view, ids: [], text: "" } },
     ]);
   }
+
   const actions = (
     <div className="actions">
       {shortcuts.map(([title, view]) => (
-        <button key={view} onClick={() => shortcut(title, view)}>
+        <button key={view} type="button" onClick={() => shortcut(title, view)}>
           {title} ↗
         </button>
       ))}
+      <OpenCallback>
+        Talk to a human <Headset size={14} />
+      </OpenCallback>
     </div>
   );
+
   return (
     <MotionConfig reducedMotion="user">
       <motion.button
         className="launcher"
+        type="button"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         onClick={() => dialog.current?.showModal()}
       >
-        <MessageCircle size={20} /> Ask us anything
+        <MessageCircle size={18} /> Ask us anything
       </motion.button>
-      <dialog ref={dialog} aria-label="Greedy Adventures concierge">
+      <dialog
+        ref={dialog}
+        className="concierge-dlg"
+        aria-label="Greedy Adventures jump concierge"
+        onClose={reset}
+      >
         <div className="panel">
           <div className="bar">
-            <Picture image={photo(1)} />
-            <span>Jump concierge</span>
-            <button title="New conversation" onClick={reset}>
+            <Picture image={IMAGES.logo} />
+            <div className="bar-title">
+              <span>Jump concierge</span>
+              <small>Greedy Adventures</small>
+            </div>
+            <button
+              type="button"
+              title="New conversation"
+              aria-label="New conversation"
+              onClick={reset}
+            >
               <RotateCcw />
             </button>
-            <button title="Minimize" onClick={() => dialog.current?.close()}>
+            <button
+              type="button"
+              title="Minimize"
+              aria-label="Minimize"
+              onClick={() => dialog.current?.close()}
+            >
               <Minus />
             </button>
             <button
+              type="button"
               title="Close conversation"
-              onClick={() => {
-                reset();
-                dialog.current?.close();
-              }}
+              aria-label="Close conversation"
+              onClick={() => dialog.current?.close()}
             >
               <X />
             </button>
@@ -241,26 +305,32 @@ export default function Concierge() {
             }}
           >
             {!turns.length && (
-              <>
-                <Picture image={photo(14)} />
+              <div className="chat-empty">
+                <div className="chat-empty-img">
+                  <Picture image={IMAGES.hero} alt="" />
+                </div>
                 <h2>
-                  Let’s find
+                  Let&apos;s find
                   <br />
                   your first jump.
                 </h2>
                 <p>
                   Compare dropzones, watch a tandem jump or plan a date with the
-                  jump concierge.
+                  jump concierge. No sign-in needed.
                 </p>
                 {actions}
-              </>
+                <p className="chat-demo">
+                  Answers use verified package details. Availability, payments
+                  and eligibility must be confirmed by the operator.
+                </p>
+              </div>
             )}
             {turns.map((t, i) => (
               <div className={"message " + t.role} key={i}>
                 {t.reply ? (
                   <>
-                    {t.reply.intro?.map((key, i) => (
-                      <p key={i}>{guidance[key]}</p>
+                    {t.reply.intro?.map((key, index) => (
+                      <p key={index}>{guidance[key]}</p>
                     ))}
                     <Rich reply={t.reply} />
                   </>
@@ -270,17 +340,22 @@ export default function Concierge() {
               </div>
             ))}
             {busy && (
-              <div role="status" className="pending">
+              <div role="status" className="pending" aria-live="polite">
                 <p>{busy}</p>
                 <div className="skeleton" aria-hidden="true" />
+                <div className="skeleton short" aria-hidden="true" />
               </div>
             )}
             {error && (
-              <div role="alert">
+              <div className="chat-error" role="alert">
                 <p>{error}</p>
-                <button onClick={() => send(turns)}>Retry response</button>
+                <div className="chat-error-actions">
+                  <button type="button" onClick={() => send(turns)}>
+                    Retry response
+                  </button>
+                  <OpenCallback>Request a call back</OpenCallback>
+                </div>
                 {actions}
-                <Human />
               </div>
             )}
           </div>
@@ -302,15 +377,30 @@ export default function Concierge() {
               onChange={(e) => setInput(e.target.value)}
             />
             {busy ? (
-              <button type="button" onClick={() => active.current?.abort()}>
+              <button
+                type="button"
+                className="send-btn"
+                onClick={() => active.current?.abort()}
+              >
                 Stop
               </button>
             ) : (
-              <button aria-label="Send question" disabled={!input.trim()}>
+              <button
+                className="send-btn"
+                aria-label="Send question"
+                disabled={!input.trim()}
+              >
                 <ArrowUp />
               </button>
             )}
           </form>
+          <p className="composer-fine">
+            Demo concierge · Check official pages before booking.{" "}
+            <span>
+              {packages.length} verified packages · from{" "}
+              {moneySymbol(packages[1])}
+            </span>
+          </p>
         </div>
       </dialog>
     </MotionConfig>

@@ -2,9 +2,13 @@ import "server-only";
 import type { z } from "zod";
 import { booking } from "@/lib/booking/request";
 import { packages } from "@/content/verified/catalog";
-export async function save(input: z.infer<typeof booking>) {
+export async function save(
+  input: z.infer<typeof booking>,
+  userId?: string | null,
+) {
   const token = process.env.SUPABASE_SERVICE_ROLE_KEY,
-    base = process.env.SUPABASE_URL;
+    base =
+      process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "";
   if (!base || !token) throw Error("Storage unavailable");
   const url = new URL("/rest/v1/booking_requests", base);
   const headers = {
@@ -27,6 +31,7 @@ export async function save(input: z.infer<typeof booking>) {
       contact_name: input.name,
       contact_email: input.email,
       confirmed: true,
+      user_id: userId ?? null,
     }),
   });
   if (!write.ok) throw Error("Write failed");
