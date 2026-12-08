@@ -137,4 +137,9 @@ The saved check outputs in [ai-log/notes](ai-log/notes/) are from this environme
 
 ## Development history
 
-The [prompt index](ai-log/prompt-log.md) preserves the original assignment phases. This implementation continues commit `70210fc`. Official page captures and the extracted DOM are in [ai-log/references](ai-log/references) and [ai-log/notes](ai-log/notes). Earlier ChatGPT history remains pending manual import. The live service pass and Vercel deployment are recorded in [2026-12-08-live-services.md](ai-log/notes/2026-12-08-live-services.md).
+The [prompt index](ai-log/prompt-log.md) follows the assignment from the initial brief through the final account-avatar correction. Earlier ChatGPT conversations remain pending manual import. The repository includes the [official page captures](ai-log/references), [homepage DOM extract](ai-log/notes/homepage-extract.json), and [live-service and Vercel verification notes](ai-log/notes/2026-12-08-live-services.md).
+
+The final submission includes two visual fixes:
+
+- [`4dfe444`](https://github.com/Kaustubh0043/greedy-adventures-ai/commit/4dfe444) moved the Google button above the email fields, fixed the mobile help-button overlap, and updated the signup and password-reset emails. [Verification results](ai-log/notes/009-auth-refinements.md)
+- [`ff985a5`](https://github.com/Kaustubh0043/greedy-adventures-ai/commit/ff985a5) centered the white initial in the account avatar. The layout check used a sample profile and production CSS at 375, 390, 430, and 1440px. Typecheck, lint, all 25 tests, and the production build passed.
